@@ -92,6 +92,7 @@ export const ProjectGrid = defineComponent({
                                 <Reveal effect="fade">
                                     <ProjectCard
                                         project={project}
+                                        showExcerpt={props.featured}
                                         priority={index === 0}
                                         ratio={card?.ratio}
                                         sizes={card?.sizes}

@@ -56,6 +56,21 @@
     text-align: center;
 }
 
+@media (max-width: 699px) {
+    .top {
+        gap: var(--space-sm);
+        padding-bottom: var(--space-md);
+    }
+
+    .columns {
+        gap: var(--space-sm);
+    }
+
+    .column {
+        gap: var(--space-xs);
+    }
+}
+
 @media (min-width: 700px) {
     .columns {
         grid-template-columns: repeat(3, minmax(0, 1fr));

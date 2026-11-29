@@ -15,7 +15,7 @@ export const AboutSection = defineComponent({
 
     setup() {
         return () => (
-            <section class={s.root}>
+            <section class={s.root} id="about">
                 <PageContainer>
                     <Reveal tag="header" class={s.header} effect="fade">
                         <div class={s.eyebrow}>
@@ -29,12 +29,14 @@ export const AboutSection = defineComponent({
                         </TextView>
                     </Reveal>
                     <Reveal tag="figure" class={s.media} effect="fade">
-                        <AppImage
-                            src="/images/projects/barvikha/cover.jpg"
-                            alt="Жуковка: светлая спальня с мягкими формами и приглушённой палитрой"
-                            width={2200}
-                            height={1340}
-                        />
+                        <NuxtLink to={`${ROUTES.projects}/barvikha`} class={s.projectLink}>
+                            <AppImage
+                                src="/images/projects/barvikha/cover.jpg"
+                                alt="Смотреть проект «Жуковка»"
+                                width={2200}
+                                height={1340}
+                            />
+                        </NuxtLink>
                         <figcaption class={s.caption}>
                             <TextView tag="span" variant="label">Жуковка</TextView>
                             <TextView tag="span" variant="label">Свет · материал · пространство</TextView>

@@ -21,6 +21,7 @@ export const TeamSection = defineComponent({
                             <Reveal tag="article" class={s.item} key={member.id} step={index % 3}>
                                 <TextView tag="h3" variant="subheading">{member.name}</TextView>
                                 <TextView tag="span" variant="label">{member.role}</TextView>
+                                <TextView variant="caption">{member.responsibility}</TextView>
                             </Reveal>
                         ))}
                     </div>

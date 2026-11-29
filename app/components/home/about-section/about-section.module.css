@@ -31,6 +31,10 @@
     margin: 0;
 }
 
+.projectLink {
+    display: block;
+}
+
 .caption {
     padding-top: var(--space-xs);
 }

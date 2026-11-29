@@ -21,7 +21,22 @@
 
 .body {
     display: grid;
+    justify-items: start;
     gap: var(--space-xs);
+}
+
+@media (max-width: 699px) {
+    .list {
+        gap: var(--space-md);
+    }
+
+    .item {
+        gap: var(--space-xs);
+    }
+
+    .glyph {
+        width: min(100%, 160px);
+    }
 }
 
 .body p {

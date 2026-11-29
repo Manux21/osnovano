@@ -21,6 +21,7 @@ export const ProjectCard = defineComponent({
             type: Boolean,
             default: false,
         },
+        showExcerpt: Boolean,
         ratio: {
             type: String as PropType<TAppImageRatio>,
             default: '3/2',
@@ -53,6 +54,9 @@ export const ProjectCard = defineComponent({
                         </TextView>
                         <span class={s.arrow} aria-hidden="true">→</span>
                     </div>
+                    {props.showExcerpt && (
+                        <TextView variant="caption">{props.project.excerpt}</TextView>
+                    )}
                     <div class={s.meta}>
                         <TextView tag="span" variant="label">
                             {CATEGORY_LABELS[props.project.category]}

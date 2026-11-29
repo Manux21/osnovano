@@ -1,9 +1,11 @@
 import { defineComponent } from 'vue'
 
 import { PageContainer } from '~/components/layout/page-container/page-container'
+import { Button } from '~/components/ui/button/button'
 import { SectionHeading } from '~/components/ui/section-heading/section-heading'
 import { TextView } from '~/components/ui/text-view/text-view'
 import { SERVICES } from '~/data/services'
+import { ROUTES } from '~/constants/routes'
 
 import { ServiceScene } from './service-scene'
 import s from './services-section.module.css'
@@ -39,6 +41,14 @@ export const ServicesSection = defineComponent({
                                 <div class={s.body}>
                                     <TextView tag="h3" variant="subheading">{service.title}</TextView>
                                     <TextView variant="caption">{service.description}</TextView>
+                                    <Button
+                                        to={`${ROUTES.projects}?category=${service.id}`}
+                                        variant="inline"
+                                        aria-label={`Смотреть проекты: ${service.title}`}
+                                        arrow
+                                    >
+                                        Смотреть проекты
+                                    </Button>
                                 </div>
                             </article>
                         ))}

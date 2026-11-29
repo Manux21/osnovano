@@ -1,4 +1,4 @@
-import { computed, defineComponent, ref } from 'vue'
+import { computed, defineComponent } from 'vue'
 
 import { PageContainer } from '~/components/layout/page-container/page-container'
 import { ProjectGrid } from '~/components/project/project-grid/project-grid'
@@ -15,26 +15,23 @@ export const ProjectsPage = defineComponent({
 
     setup() {
         const { projects: allProjects, getByCategory } = useProjects()
-        const selected = ref<TProjectCategory | 'all'>('all')
+        const route = useRoute()
+        const router = useRouter()
 
-        const projects = computed(() => {
-            if (selected.value === 'all') {
-                return getByCategory()
-            }
+        const selected = computed(() => PROJECT_CATEGORIES.find((category) => category === route.query.category))
+        const projects = computed(() => getByCategory(selected.value))
 
-            return getByCategory(selected.value)
-        })
-
-        function handleSelectAll() {
-            selected.value = 'all'
+        function selectCategory(category?: TProjectCategory) {
+            const query = { ...route.query }
+            if (category) query.category = category
+            else delete query.category
+            void router.replace({ query, hash: route.hash })
         }
 
         const categoryHandlers = Object.fromEntries(
             PROJECT_CATEGORIES.map((category) => [
                 category,
-                () => {
-                    selected.value = category
-                },
+                () => selectCategory(category),
             ]),
         ) as Record<TProjectCategory, () => void>
 
@@ -58,10 +55,10 @@ export const ProjectsPage = defineComponent({
                     </Reveal>
                     <div class={s.filters} role="group" aria-label="Фильтр по категориям">
                         <button
-                            class={[s.filter, selected.value === 'all' && s.active]}
+                            class={[s.filter, !selected.value && s.active]}
                             type="button"
-                            aria-pressed={selected.value === 'all'}
-                            onClick={handleSelectAll}
+                            aria-pressed={!selected.value}
+                            onClick={() => selectCategory()}
                         >
                             <TextView tag="span" variant="label">Все</TextView>
                         </button>
