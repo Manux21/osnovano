@@ -3,7 +3,7 @@ import { computed, defineComponent, ref } from 'vue'
 import { PageContainer } from '~/components/layout/page-container/page-container'
 import { MainNavigation } from '~/components/navigation/main-navigation/main-navigation'
 import { Logo } from '~/components/ui/logo/logo'
-import { AppearanceControls } from '~/components/ui/appearance-controls/appearance-controls'
+import { Button } from '~/components/ui/button/button'
 import { TextView } from '~/components/ui/text-view/text-view'
 import { ROUTES } from '~/constants/routes'
 
@@ -13,7 +13,7 @@ export const AppHeader = defineComponent({
     name: 'AppHeader',
 
     setup() {
-        const { toggle, isOpen } = useNavigation()
+        const { close, toggle, isOpen } = useNavigation()
         const { isScrolled } = useScrollState()
         const header = ref<HTMLElement | null>(null)
         const { tone, onMedia } = useHeaderTone(header)
@@ -37,7 +37,9 @@ export const AppHeader = defineComponent({
             >
                 <PageContainer>
                     <div class={s.inner}>
-                        <AppearanceControls />
+                        <Button class={s.contact} to={ROUTES.contact} variant="inline" onClick={close}>
+                            Написать нам
+                        </Button>
                         <NuxtLink class={s.logo} to={ROUTES.home}>
                             <Logo />
                         </NuxtLink>

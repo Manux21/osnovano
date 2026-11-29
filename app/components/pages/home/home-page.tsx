@@ -2,10 +2,8 @@ import { defineComponent } from 'vue'
 
 import { AboutSection } from '~/components/home/about-section/about-section'
 import { ContactSection } from '~/components/home/contact-section/contact-section'
-import { FaqSection } from '~/components/home/faq-section/faq-section'
 import { HeroSection } from '~/components/home/hero-section/hero-section'
 import { ManifestoSection } from '~/components/home/manifesto-section/manifesto-section'
-import { ProcessSection } from '~/components/home/process-section/process-section'
 import { ProjectsSection } from '~/components/home/projects-section/projects-section'
 import { ServicesSection } from '~/components/home/services-section/services-section'
 import { StatsSection } from '~/components/home/stats-section/stats-section'
@@ -30,11 +28,9 @@ export const HomePage = defineComponent({
                 <ProjectsSection />
                 <ManifestoSection />
                 <ServicesSection />
-                <ProcessSection />
                 <AboutSection />
                 <StatsSection />
                 <TeamSection />
-                <FaqSection />
                 <ContactSection />
             </main>
         )

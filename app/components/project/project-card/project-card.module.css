@@ -9,10 +9,6 @@
     overflow: clip;
 }
 
-.root:hover .media img {
-    scale: 1.04;
-}
-
 .content {
     position: relative;
     display: grid;

@@ -72,8 +72,4 @@
     .caption > :last-child {
         display: none;
     }
-
-    .root .media > div {
-        aspect-ratio: 4 / 3;
-    }
 }

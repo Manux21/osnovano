@@ -2,7 +2,7 @@ import { defineComponent, nextTick, onMounted, ref } from 'vue'
 
 import { PageContainer } from '~/components/layout/page-container/page-container'
 import { Button } from '~/components/ui/button/button'
-import { TextView } from '~/components/ui/text-view/text-view'
+import { Logo } from '~/components/ui/logo/logo'
 import { ROUTES } from '~/constants/routes'
 
 import s from './hero-section.module.css'
@@ -55,7 +55,7 @@ export const HeroSection = defineComponent({
             <section class={s.root} data-header-tone="dark">
                 <div
                     class={s.scene}
-                    style={{ '--hero-poster': `url(${assetPath('/images/projects/barvikha/cover.jpg')})` }}
+                    style={{ '--hero-poster': `url(${assetPath('/images/home/hero.jpg')})` }}
                     aria-hidden="true"
                 >
                     {HERO_VIDEOS.map((video, index) => (
@@ -70,7 +70,7 @@ export const HeroSection = defineComponent({
                             muted
                             playsinline
                             preload="auto"
-                            poster={index === 0 ? assetPath('/images/projects/barvikha/cover.jpg') : undefined}
+                            poster={index === 0 ? assetPath('/images/home/hero.jpg') : undefined}
                             onEnded={index === activeVideoIndex.value ? playNextVideo : undefined}
                         />
                     ))}
@@ -80,19 +80,11 @@ export const HeroSection = defineComponent({
                     <div class={s.frame}>
                         <div class={s.content}>
                             <h1 class={s.heroTitle}>
-                                <span>От идеи —</span>
-                                <span>к{'\u00a0'}пространству</span>
-                                <span>для жизни</span>
+                                <Logo size="full" animate />
                             </h1>
-                            <TextView class={s.description} variant="lead">
-                                Создаём архитектуру, которая вдохновляет, объединяет людей и становится частью вашей истории.
-                            </TextView>
                             <div class={s.actions}>
                                 <Button to={ROUTES.projects} variant="outline" arrow>
                                     Смотреть проекты
-                                </Button>
-                                <Button to={ROUTES.contact} variant="inline">
-                                    Обсудить проект
                                 </Button>
                             </div>
                         </div>

@@ -24,9 +24,6 @@ export const AppFooter = defineComponent({
                             <TextView tag="span" variant="label">
                                 {COMPANY.tagline}, {COMPANY.city}
                             </TextView>
-                            <TextView tag="p" variant="subheading">
-                                {COMPANY.description}
-                            </TextView>
                         </div>
                         <div class={s.columns}>
                             <div class={s.column}>
@@ -52,7 +49,6 @@ export const AppFooter = defineComponent({
                                 </div>
                             </address>
                             <div class={s.column}>
-                                <TextView tag="span" variant="label">Документы</TextView>
                                 <div class={s.links}>
                                     {LEGAL_NAVIGATION.map((item) => (
                                         <AppLink key={item.to} to={item.to}>
@@ -64,14 +60,14 @@ export const AppFooter = defineComponent({
                         </div>
                     </div>
                     <Logo size="full" />
-                    <div class={s.bottom}>
-                        <TextView tag="span" variant="label">
-                            © {year} {COMPANY.legalName}
-                        </TextView>
-                        <TextView tag="span" variant="label">
-                            {COMPANY.founded} — {year}
-                        </TextView>
+                    <div class={s.motto}>
+                        <TextView tag="span" variant="label">На идее</TextView>
+                        <TextView tag="span" variant="label">На опыте</TextView>
+                        <TextView tag="span" variant="label">На доверии</TextView>
                     </div>
+                    <TextView class={s.copyright} variant="label">
+                        © {year} {COMPANY.legalName}
+                    </TextView>
                 </PageContainer>
             </footer>
         )

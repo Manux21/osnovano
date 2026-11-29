@@ -40,7 +40,7 @@ export const ProjectsPage = defineComponent({
 
         usePageSeo({
             title: 'Проекты',
-            description: 'Архитектура, интерьеры и коммерческие пространства бюро Основано.',
+            description: 'Архитектура, интерьеры и общественные пространства бюро Основано.',
             path: ROUTES.projects,
         })
 
@@ -53,7 +53,7 @@ export const ProjectsPage = defineComponent({
                         </TextView>
                         <TextView tag="h1" variant="title">Проекты</TextView>
                         <TextView variant="lead">
-                            Реализованные интерьеры, архитектура и коммерческие пространства. Фильтр только сужает выборку.
+                            Реализованные проекты в архитектуре, интерьерах и общественных пространствах.
                         </TextView>
                     </Reveal>
                     <div class={s.filters} role="group" aria-label="Фильтр по категориям">

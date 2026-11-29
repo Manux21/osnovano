@@ -1,7 +1,6 @@
 import { defineComponent, type PropType } from 'vue'
 
 import { TextView } from '~/components/ui/text-view/text-view'
-import { CATEGORY_LABELS } from '~/constants/categories'
 import type { TProject } from '~/types/project'
 import { formatArea } from '~/utils/format'
 
@@ -21,22 +20,18 @@ export const ProjectMeta = defineComponent({
         return () => (
             <dl class={s.root}>
                 <div class={s.item}>
-                    <TextView tag="dt" variant="label">Тип</TextView>
-                    <TextView tag="dd" variant="subheading">{CATEGORY_LABELS[props.project.category]}</TextView>
-                </div>
-                <div class={s.item}>
-                    <TextView tag="dt" variant="label">Место</TextView>
+                    <dt class={s.label}>Место</dt>
                     <TextView tag="dd" variant="subheading">{props.project.location}</TextView>
                 </div>
                 {props.project.year && (
                     <div class={s.item}>
-                        <TextView tag="dt" variant="label">Год</TextView>
+                        <dt class={s.label}>Год</dt>
                         <TextView tag="dd" variant="subheading">{props.project.year}</TextView>
                     </div>
                 )}
                 {props.project.area && (
                     <div class={s.item}>
-                        <TextView tag="dt" variant="label">Площадь</TextView>
+                        <dt class={s.label}>Площадь</dt>
                         <TextView tag="dd" variant="subheading">{formatArea(props.project.area)}</TextView>
                     </div>
                 )}

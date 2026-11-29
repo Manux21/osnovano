@@ -19,9 +19,8 @@ export const ProjectsSection = defineComponent({
             <section class={s.root}>
                 <PageContainer>
                     <SectionHeading
-                        index="Недавние проекты"
-                        title="Дома, интерьеры и коммерческие пространства"
-                        description="Три проекта, по которым видно метод бюро. Остальные — в архиве."
+                        index="Реализованные проекты"
+                        title="Архитектура, интерьеры и общественные пространства"
                     />
                     <ProjectGrid projects={projects} featured />
                     <div class={s.action}>

@@ -15,11 +15,7 @@ export const TeamSection = defineComponent({
         return () => (
             <section class={s.root}>
                 <PageContainer>
-                    <SectionHeading
-                        index="Команда"
-                        title="Архитекторы и руководители проектов"
-                        description="Инженеры и смежные специалисты подключаются под состав разделов конкретного проекта."
-                    />
+                    <SectionHeading title="Основатели" />
                     <div class={s.list}>
                         {TEAM.map((member, index) => (
                             <Reveal tag="article" class={s.item} key={member.id} step={index % 3}>

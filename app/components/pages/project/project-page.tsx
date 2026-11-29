@@ -43,7 +43,7 @@ export const ProjectPage = defineComponent({
             title: project.value.title,
             description: project.value.excerpt,
             path: `${ROUTES.projects}/${project.value.slug}`,
-            image: unsplashSrc(project.value.cover, 1200),
+            image: unsplashSrc(project.value.cover.src, 1200),
         })
 
         return () => {
@@ -61,7 +61,7 @@ export const ProjectPage = defineComponent({
                         <Reveal tag="header" class={s.header} effect="fade">
                             <div class={s.headTop}>
                                 <TextView tag="span" variant="label">
-                                    {current.id} — {CATEGORY_LABELS[current.category]}
+                                    {CATEGORY_LABELS[current.category]}
                                 </TextView>
                                 <Button to={ROUTES.projects} variant="inline">
                                     Все проекты
@@ -71,17 +71,20 @@ export const ProjectPage = defineComponent({
                             <TextView variant="lead">{current.excerpt}</TextView>
                         </Reveal>
                     </PageContainer>
-                    <Reveal class={s.cover} effect="fade">
-                        <AppImage
-                            src={current.cover}
-                            alt={current.title}
-                            priority
-                            ratio="21/9"
-                            sizes="100vw"
-                            widths={[960, 1280, 1600]}
-                        />
-                    </Reveal>
                     <PageContainer>
+                        <Reveal
+                            class={s.cover}
+                            effect="fade"
+                            style={{ '--cover-width': `calc(82svh * ${current.cover.width / current.cover.height})` }}
+                        >
+                            <AppImage
+                                src={current.cover.src}
+                                width={current.cover.width}
+                                height={current.cover.height}
+                                alt={current.title}
+                                priority
+                            />
+                        </Reveal>
                         <ProjectMeta project={current} />
                         <Reveal class={s.body} effect="fade">
                             {paragraphs.value.map((paragraph) => (
@@ -107,6 +110,11 @@ export const ProjectPage = defineComponent({
                                 </NuxtLink>
                             </Reveal>
                         )}
+                        <div class={s.archiveLink}>
+                            <Button to={ROUTES.projects} variant="inline" arrow>
+                                Все проекты
+                            </Button>
+                        </div>
                     </PageContainer>
                 </main>
             )

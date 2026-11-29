@@ -9,7 +9,9 @@ export function useProjects() {
     }
 
     function getFeatured(): TProject[] {
-        return projects.filter((project) => project.featured)
+        return projects
+            .filter((project) => project.featured !== undefined)
+            .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0))
     }
 
     function getByCategory(category?: TProjectCategory): TProject[] {
@@ -21,13 +23,14 @@ export function useProjects() {
     }
 
     function getNext(slug: string): TProject | undefined {
-        const index = projects.findIndex((project) => project.slug === slug)
+        const current = getBySlug(slug)
+        if (!current) return undefined
 
-        if (index === -1) {
-            return undefined
-        }
+        const categoryProjects = getByCategory(current.category)
+        if (categoryProjects.length < 2) return undefined
 
-        return projects[(index + 1) % projects.length]
+        const index = categoryProjects.indexOf(current)
+        return categoryProjects[(index + 1) % categoryProjects.length]
     }
 
     return {

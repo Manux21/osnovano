@@ -1,5 +1,6 @@
 .root {
     position: relative;
+    margin-inline: auto;
     overflow: clip;
     background: var(--image-bg);
 }
@@ -8,7 +9,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--preview) center / cover no-repeat;
+    background: var(--preview, none) center / cover no-repeat;
     filter: blur(14px);
     scale: 1.12;
 }
@@ -39,10 +40,19 @@
 
 .media {
     position: relative;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: scale var(--duration-slow) var(--ease-out);
+}
+
+.root:not([data-ratio]) .media {
+    height: auto;
+}
+
+.root[data-contain] .media {
+    object-fit: contain;
 }
 
 @keyframes pan {

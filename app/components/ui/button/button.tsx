@@ -58,7 +58,7 @@ export const Button = defineComponent({
 
             if (props.to) {
                 return (
-                    <NuxtLink class={className} to={props.to}>
+                    <NuxtLink class={className} to={props.to} onClick={handleClick}>
                         {content}
                     </NuxtLink>
                 )

@@ -31,13 +31,12 @@ export const AboutSection = defineComponent({
                     <Reveal tag="figure" class={s.media} effect="fade">
                         <AppImage
                             src="/images/projects/barvikha/cover.jpg"
-                            alt="Бассейн резиденции в Барвихе: светлый камень, вода и естественный свет"
-                            ratio="21/9"
-                            sizes="100vw"
-                            widths={[640, 960, 1280, 1600, 2000]}
+                            alt="Жуковка: светлая спальня с мягкими формами и приглушённой палитрой"
+                            width={2200}
+                            height={1340}
                         />
                         <figcaption class={s.caption}>
-                            <TextView tag="span" variant="label">Резиденция в Барвихе</TextView>
+                            <TextView tag="span" variant="label">Жуковка</TextView>
                             <TextView tag="span" variant="label">Свет · материал · пространство</TextView>
                         </figcaption>
                     </Reveal>

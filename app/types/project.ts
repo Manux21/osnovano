@@ -1,5 +1,11 @@
 export type TProjectCategory = 'architecture' | 'interior' | 'commercial'
 
+export type TProjectImage = {
+    src: string
+    width: number
+    height: number
+}
+
 export type TProject = {
     id: string
     slug: string
@@ -11,7 +17,7 @@ export type TProject = {
     area?: number
     excerpt: string
     description: string
-    cover: string
-    gallery: string[]
-    featured?: boolean
+    cover: TProjectImage
+    gallery: TProjectImage[]
+    featured?: number
 }

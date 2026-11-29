@@ -22,6 +22,8 @@
 }
 
 .cover {
+    width: min(100%, var(--cover-width, 100%));
+    margin-inline: auto;
     margin-bottom: var(--block-space);
 }
 
@@ -77,6 +79,12 @@
 
 .nextLink:hover .nextArrow {
     translate: 12px 0;
+}
+
+.archiveLink {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--block-space);
 }
 
 @media (min-width: 900px) {
