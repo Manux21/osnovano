@@ -1,7 +1,22 @@
 .root {
+    --stat-number-size: clamp(2rem, 5.8vw, 5.5rem);
+
     display: grid;
     gap: var(--space-xs);
     align-content: start;
+}
+
+.root .value {
+    display: flex;
+    align-items: flex-end;
+    min-block-size: calc(var(--stat-number-size) * 0.88);
+    font-size: var(--stat-number-size);
+    white-space: nowrap;
+}
+
+.secondary .value {
+    font-size: clamp(1.5rem, 3.6vw, 3.25rem);
+    font-weight: 400;
 }
 
 .root > span {

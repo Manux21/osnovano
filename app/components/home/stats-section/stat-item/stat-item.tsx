@@ -17,6 +17,7 @@ export const StatItem = defineComponent({
             type: String,
             required: true,
         },
+        secondary: Boolean,
         step: {
             type: Number,
             default: 0,
@@ -27,8 +28,8 @@ export const StatItem = defineComponent({
         const { target, display } = useCountUp(props.value)
 
         return () => (
-            <Reveal tag="article" class={s.root} step={props.step}>
-                <TextView tag="p" variant="number">
+            <Reveal tag="article" class={[s.root, props.secondary && s.secondary]} step={props.step}>
+                <TextView tag="p" variant="number" class={s.value}>
                     <span ref={target}>{display.value}</span>
                 </TextView>
                 <TextView tag="span" variant="label">{props.label}</TextView>
