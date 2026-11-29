@@ -57,8 +57,15 @@
     }
 
     .item + .item {
-        padding-left: var(--gutter);
-        border-left: 1px solid var(--line);
+        position: relative;
+    }
+
+    .item + .item::before {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: calc(var(--gutter) / -2);
+        border-inline-start: 1px solid var(--line);
     }
 }
 

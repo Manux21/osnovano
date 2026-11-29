@@ -30,20 +30,16 @@ export const SectionHeading = defineComponent({
     setup(props) {
         return () => (
             <Reveal class={s.root} tag="header">
-                <div class={s.main}>
-                    {props.index && (
-                        <TextView tag="span" variant="label">
-                            {props.index}
-                        </TextView>
-                    )}
-                    <TextView tag={props.tag} variant="heading">
-                        {props.title}
+                {props.index && (
+                    <TextView tag="span" variant="label" class={s.index}>
+                        {props.index}
                     </TextView>
-                </div>
+                )}
+                <TextView tag={props.tag} variant="heading">
+                    {props.title}
+                </TextView>
                 {props.description && (
-                    <div class={s.copy}>
-                        <TextView variant="lead">{props.description}</TextView>
-                    </div>
+                    <TextView class={s.copy} variant="lead">{props.description}</TextView>
                 )}
             </Reveal>
         )
