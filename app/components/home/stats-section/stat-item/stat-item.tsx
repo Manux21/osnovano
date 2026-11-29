@@ -17,7 +17,6 @@ export const StatItem = defineComponent({
             type: String,
             required: true,
         },
-        emphasized: Boolean,
         step: {
             type: Number,
             default: 0,
@@ -29,7 +28,7 @@ export const StatItem = defineComponent({
 
         return () => (
             <Reveal tag="article" class={s.root} step={props.step}>
-                <TextView tag="p" variant="number" class={[s.value, props.emphasized && s.emphasized]}>
+                <TextView tag="p" variant="number" class={s.value}>
                     <span ref={target}>{display.value}</span>
                 </TextView>
                 <TextView tag="span" variant="label">{props.label}</TextView>
