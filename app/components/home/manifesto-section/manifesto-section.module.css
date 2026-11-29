@@ -66,17 +66,6 @@
     align-content: start;
 }
 
-.example,
-.exampleCaption {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-2xs);
-}
-
-.example {
-    margin-top: var(--space-2xs);
-}
-
 @media (min-width: 800px) {
     .grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));

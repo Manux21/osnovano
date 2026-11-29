@@ -31,16 +31,6 @@
     opacity: 0;
 }
 
-@media (max-width: 799px) {
-    .featuredGrid [data-ratio] {
-        aspect-ratio: auto;
-    }
-
-    .featuredGrid [data-ratio] > img {
-        height: auto;
-    }
-}
-
 @media (min-width: 800px) {
     .root {
         grid-template-columns: repeat(2, minmax(0, 1fr));

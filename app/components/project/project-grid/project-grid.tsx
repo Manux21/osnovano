@@ -4,7 +4,7 @@ import { ProjectCard } from '~/components/project/project-card/project-card'
 import { Reveal } from '~/components/ui/reveal/reveal'
 import type { TProject } from '~/types/project'
 
-import { ARCHIVE_LAYOUT, FEATURED_LAYOUT } from './constants'
+import { ARCHIVE_SIZES, FEATURED_SIZES } from './constants'
 import s from './project-grid.module.css'
 
 export const ProjectGrid = defineComponent({
@@ -62,7 +62,7 @@ export const ProjectGrid = defineComponent({
         }
 
         return () => {
-            const layout = props.featured ? FEATURED_LAYOUT : ARCHIVE_LAYOUT
+            const imageSizes = props.featured ? FEATURED_SIZES : ARCHIVE_SIZES
 
             return (
                 <TransitionGroup
@@ -78,8 +78,6 @@ export const ProjectGrid = defineComponent({
                     onLeaveCancelled={releaseCard}
                 >
                     {props.projects.map((project, index) => {
-                        const card = layout[index % layout.length]
-
                         return (
                             <div
                                 class={s.item}
@@ -94,8 +92,7 @@ export const ProjectGrid = defineComponent({
                                         project={project}
                                         showExcerpt={props.featured}
                                         priority={index === 0}
-                                        ratio={card?.ratio}
-                                        sizes={card?.sizes}
+                                        sizes={imageSizes[index % imageSizes.length]}
                                     />
                                 </Reveal>
                             </div>

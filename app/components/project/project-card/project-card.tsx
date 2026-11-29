@@ -1,7 +1,6 @@
 import { defineComponent, type PropType } from 'vue'
 
 import { AppImage } from '~/components/ui/app-image/app-image'
-import type { TAppImageRatio } from '~/components/ui/app-image/types'
 import { TextView } from '~/components/ui/text-view/text-view'
 import { CATEGORY_LABELS } from '~/constants/categories'
 import { ROUTES } from '~/constants/routes'
@@ -22,10 +21,6 @@ export const ProjectCard = defineComponent({
             default: false,
         },
         showExcerpt: Boolean,
-        ratio: {
-            type: String as PropType<TAppImageRatio>,
-            default: '3/2',
-        },
         sizes: {
             type: String,
             default: '(min-width: 1000px) 50vw, 100vw',
@@ -42,9 +37,7 @@ export const ProjectCard = defineComponent({
                         height={props.project.cover.height}
                         alt={props.project.title}
                         priority={props.priority}
-                        ratio={props.ratio}
                         sizes={props.sizes}
-                        contain
                     />
                 </div>
                 <div class={s.content}>
