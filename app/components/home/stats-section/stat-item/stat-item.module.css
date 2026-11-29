@@ -6,7 +6,12 @@
 
 .root .value {
     font-size: clamp(2rem, 5.8vw, 5rem);
+    font-weight: 400;
     white-space: nowrap;
+}
+
+.root .emphasized {
+    font-weight: 600;
 }
 
 .root > span {
