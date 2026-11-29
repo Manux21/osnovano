@@ -32,7 +32,6 @@ export const StatsSection = defineComponent({
                                     key={stat.id}
                                     value={stat.value}
                                     label={stat.label}
-                                    secondary={stat.id === 'years' || stat.id === 'cities'}
                                     step={index}
                                 />
                             ))}
