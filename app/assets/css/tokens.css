@@ -23,8 +23,9 @@
 
     --max-width: 1520px;
     --page-padding: clamp(20px, 4.4vw, 72px);
+    --hero-page-padding: clamp(20px, 3.61vw, 72px);
     --gutter: clamp(16px, 2.2vw, 32px);
-    --header-height: clamp(60px, 6vw, 76px);
+    --header-height: clamp(60px, 4.7vw, 72px);
 
     --axon-size: 240px;
     --axon-stroke: 1.5px;
@@ -57,7 +58,7 @@
 :root[data-palette='paper'] {
     --chalk: #f7f6f3;
     --muted-light: #7c786e;
-    --muted-dark: #918c80;
+    --muted-dark: #b9b1a5;
 }
 
 [data-theme='dark'] {

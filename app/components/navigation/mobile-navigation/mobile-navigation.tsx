@@ -2,6 +2,7 @@ import { computed, defineComponent } from 'vue'
 
 import { AppLink } from '~/components/ui/app-link/app-link'
 import { TextView } from '~/components/ui/text-view/text-view'
+import { ROUTES } from '~/constants/routes'
 import { COMPANY } from '~/data/company'
 import { MAIN_NAVIGATION } from '~/data/navigation'
 
@@ -47,6 +48,9 @@ export const MobileNavigation = defineComponent({
                     ))}
                 </div>
                 <div class={s.contacts}>
+                    <NuxtLink to={ROUTES.contact} onClick={handleNavigate}>
+                        <TextView tag="span" variant="subheading">Обсудить проект ↗</TextView>
+                    </NuxtLink>
                     <AppLink to={`mailto:${COMPANY.email}`} external>
                         <TextView tag="span" variant="body">{COMPANY.email}</TextView>
                     </AppLink>

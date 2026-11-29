@@ -1,6 +1,6 @@
 export const PALETTES = [
     { id: 'mono', name: 'Чёрно-белая', description: 'Чистый белый и чёрный', paper: '#ffffff', ink: '#080808' },
-    { id: 'paper', name: 'Бумага', description: 'Исходная тёплая палитра', paper: '#f1efea', ink: '#161511' },
+    { id: 'paper', name: 'Бумага', description: 'Исходная тёплая палитра', paper: '#f0ece4', ink: '#11100f' },
     { id: 'sand', name: 'Песчаник', description: 'Слоновая кость и эспрессо', paper: '#fff2db', ink: '#3a2417' },
     { id: 'terracotta', name: 'Терракота', description: 'Светлая глина и кирпич', paper: '#fff0e5', ink: '#6b2d22' },
     { id: 'burgundy', name: 'Бордо', description: 'Пудровый белый и вино', paper: '#fff0f1', ink: '#4b1426' },

@@ -1,13 +1,13 @@
 import { isPalette, type TColorMode, type TPalette } from '~/constants/appearance'
 
 export function useAppearance() {
-    const paletteCookie = useCookie<string>('osnovano-palette', { sameSite: 'lax', maxAge: 31536000 })
-    const modeCookie = useCookie<string>('osnovano-color-mode', { sameSite: 'lax', maxAge: 31536000 })
+    const paletteCookie = useCookie<string>('osnovano-editorial-palette', { sameSite: 'lax', maxAge: 31536000 })
+    const modeCookie = useCookie<string>('osnovano-editorial-color-mode', { sameSite: 'lax', maxAge: 31536000 })
     const palette = useState<TPalette>('appearance-palette', () => (
         isPalette(paletteCookie.value) ? paletteCookie.value : 'paper'
     ))
     const mode = useState<TColorMode>('appearance-mode', () => (
-        modeCookie.value === 'dark' ? 'dark' : 'light'
+        modeCookie.value === 'light' ? 'light' : 'dark'
     ))
 
     function setPalette(value: TPalette) {
@@ -22,8 +22,8 @@ export function useAppearance() {
 
     function resetAppearance() {
         setPalette('paper')
-        mode.value = 'light'
-        modeCookie.value = 'light'
+        mode.value = 'dark'
+        modeCookie.value = 'dark'
     }
 
     return { palette, mode, setPalette, toggleMode, resetAppearance }

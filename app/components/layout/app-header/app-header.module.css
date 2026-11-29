@@ -2,40 +2,17 @@
     --header-glass: var(--paper);
     --header-foreground: var(--ink);
     --fg: var(--header-foreground);
-    --fg-muted: color-mix(in srgb, var(--header-foreground) 90%, transparent);
+    --fg-muted: color-mix(in srgb, var(--header-foreground) 84%, transparent);
 
     position: fixed;
-    top: 0;
-    right: 0;
-    left: 0;
+    inset: 0 0 auto;
     z-index: 30;
     height: var(--header-height);
     color: var(--header-foreground);
-    background: color-mix(in srgb, var(--header-glass) 82%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--header-foreground) 13%, transparent);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), 0 6px 28px rgb(0 0 0 / 4%);
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
-    transition: background-color 220ms ease, color 180ms ease, box-shadow 220ms ease;
-}
-
-.root::before,
-.root::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.root::before {
-    background: linear-gradient(180deg, rgb(255 255 255 / 10%), transparent 48%, rgb(255 255 255 / 2%));
-}
-
-.root::after {
-    top: auto;
-    bottom: -1px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 38%) 22%, color-mix(in srgb, var(--header-foreground) 18%, transparent) 65%, transparent);
+    background: color-mix(in srgb, var(--header-glass) 91%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--header-foreground) 16%, transparent);
+    backdrop-filter: blur(16px);
+    transition: background-color 200ms ease, color 180ms ease;
 }
 
 .dark {
@@ -44,72 +21,95 @@
 }
 
 .onMedia {
-    background: color-mix(in srgb, var(--header-glass) 64%, transparent);
+    background: color-mix(in srgb, var(--header-glass) 74%, transparent);
 }
 
-.scrolled {
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 8px 32px rgb(0 0 0 / 7%);
+.scrolled,
+.over {
+    background: var(--header-glass);
 }
 
 .over {
     z-index: 50;
-    background: var(--header-glass);
+}
+
+.homeContainer {
+    max-width: none;
+    padding-inline: var(--hero-page-padding);
+}
+
+.heroStart {
+    --header-foreground: #fbf6eb;
+
+    background: transparent;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+}
+
+.heroStart .inner {
+    border-bottom: 1px solid rgb(255 250 239 / 40%);
+}
+
+.heroStart .logo {
+    visibility: hidden;
 }
 
 .inner {
-    position: relative;
-    display: flex;
+    display: grid;
+    grid-template-areas: ". brand action";
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-sm);
     height: var(--header-height);
 }
 
-.contact {
-    white-space: nowrap;
-}
-
-@media (max-width: 375px) {
-    .root {
-        --page-padding: 12px;
-    }
-
-    .contact > span {
-        font-size: 0.6875rem;
-        letter-spacing: 0.02em;
-    }
-
-    .logo > span {
-        width: 100px;
-    }
-}
-
 .logo {
-    position: absolute;
-    left: 50%;
-    display: flex;
+    grid-area: brand;
+    display: inline-flex;
     align-items: center;
     color: var(--header-foreground);
-    translate: -50% 0;
-    transition: opacity var(--duration-fast) var(--ease-out);
 }
 
-.logo:hover {
-    opacity: 0.8;
-}
-
-.desktop {
+.desktop,
+.contact {
     display: none;
 }
 
 .menu {
-    min-width: 76px;
+    grid-area: action;
+    justify-self: end;
+    min-height: 44px;
     text-align: right;
 }
 
 @media (min-width: 900px) {
+    .inner {
+        grid-template-areas: "nav brand action";
+    }
+
     .desktop {
+        grid-area: nav;
         display: block;
+    }
+
+    .contact {
+        grid-area: action;
+        display: inline-flex;
+        justify-self: end;
+        align-items: center;
+        padding: 0.7rem 1.05rem;
+        border: 1px solid color-mix(in srgb, var(--header-foreground) 55%, transparent);
+        border-radius: 2px;
+        white-space: nowrap;
+    }
+
+    .root .contact::after {
+        display: none;
+    }
+
+    .contact:hover {
+        background: var(--header-foreground);
+        color: var(--header-glass);
     }
 
     .menu {
@@ -118,8 +118,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .root,
-    .logo {
+    .root {
         transition: none;
     }
 }

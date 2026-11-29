@@ -2,9 +2,9 @@ import { ROUTES } from '~/constants/routes'
 import type { TNavItem } from '~/types/navigation'
 
 export const MAIN_NAVIGATION: TNavItem[] = [
-    { label: 'Бюро', to: ROUTES.about },
     { label: 'Проекты', to: ROUTES.projects },
-    { label: 'Контакт', to: ROUTES.contact },
+    { label: 'Услуги', to: ROUTES.services },
+    { label: 'Бюро', to: ROUTES.about },
 ]
 
 export const FOOTER_NAVIGATION: TNavItem[] = [

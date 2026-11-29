@@ -92,7 +92,7 @@ export const ProjectGrid = defineComponent({
                                         project={project}
                                         showExcerpt={props.featured}
                                         priority={index === 0}
-                                        sizes={imageSizes[index % imageSizes.length]}
+                                        sizes={imageSizes}
                                     />
                                 </Reveal>
                             </div>

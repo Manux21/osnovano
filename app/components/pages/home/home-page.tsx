@@ -26,8 +26,8 @@ export const HomePage = defineComponent({
             <main class={s.root}>
                 <HeroSection />
                 <ProjectsSection />
-                <ManifestoSection />
                 <ServicesSection />
+                <ManifestoSection />
                 <AboutSection />
                 <StatsSection />
                 <TeamSection />
