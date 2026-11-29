@@ -51,8 +51,7 @@
     --duration: 480ms;
     --duration-slow: 900ms;
 
-    --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --font-site: 'Medeo Sans Display', sans-serif;
 }
 
 :root[data-palette='paper'] {

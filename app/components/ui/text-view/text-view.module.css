@@ -61,7 +61,6 @@
 }
 
 .label {
-    font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 400;
     letter-spacing: 0.08em;

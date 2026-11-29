@@ -1,3 +1,19 @@
+@font-face {
+    font-family: 'Medeo Sans Display';
+    src: url('../fonts/MedeoSansVariable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Medeo Sans Display';
+    src: url('../fonts/MedeoSansVariable-Italic.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
 html {
     background: var(--bg);
     scroll-behavior: smooth;
@@ -12,7 +28,9 @@ html[data-nav-open] {
 body {
     background: var(--bg);
     color: var(--fg);
-    font-family: var(--font-sans);
+    font-family: var(--font-site);
+    font-optical-sizing: none;
+    font-variation-settings: 'opsz' 32;
     font-size: 1.0625rem;
     line-height: 1.6;
     font-synthesis: none;

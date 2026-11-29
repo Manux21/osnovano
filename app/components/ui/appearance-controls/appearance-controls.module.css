@@ -32,7 +32,6 @@
 }
 
 .resetLabel {
-    font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.03em;
 }
@@ -55,7 +54,6 @@
 }
 
 .label {
-    font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.07em;
     text-transform: uppercase;
