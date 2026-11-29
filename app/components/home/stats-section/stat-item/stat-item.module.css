@@ -7,6 +7,8 @@
 .root .value {
     font-size: clamp(2rem, 5.8vw, 5rem);
     white-space: nowrap;
+    transform: scaleX(0.9);
+    transform-origin: left;
 }
 
 .root > span {

@@ -4,7 +4,7 @@ import { unsplashSrc, unsplashSrcSet } from '~/utils/image'
 
 import s from './app-image.module.css'
 import { PREVIEW_WIDTH } from './constants'
-import type { TAppImageRatio } from './types'
+import type { TAppImageRatio, TAppImageSource } from './types'
 
 export const AppImage = defineComponent({
     name: 'AppImage',
@@ -38,6 +38,7 @@ export const AppImage = defineComponent({
             type: String as PropType<TAppImageRatio>,
             default: undefined,
         },
+        pictureSource: Object as PropType<TAppImageSource>,
         width: Number,
         height: Number,
         contain: Boolean,
@@ -51,17 +52,9 @@ export const AppImage = defineComponent({
             props.src.startsWith('/') ? undefined : `url(${unsplashSrc(props.src, PREVIEW_WIDTH)})`,
         )
 
-        return () => (
-            <div
-                class={s.root}
-                data-ratio={props.ratio}
-                data-pan={props.pan || undefined}
-                data-contain={props.contain || undefined}
-                style={{
-                    '--preview': preview.value,
-                    maxWidth: !props.ratio && props.width ? `${props.width}px` : undefined,
-                }}
-            >
+        return () => {
+            const source = props.pictureSource
+            const image = (
                 <img
                     class={s.media}
                     src={src.value}
@@ -74,7 +67,32 @@ export const AppImage = defineComponent({
                     decoding={props.priority ? 'sync' : 'async'}
                     fetchpriority={props.priority ? 'high' : 'auto'}
                 />
-            </div>
-        )
+            )
+
+            return (
+                <div
+                    class={s.root}
+                    data-ratio={props.ratio}
+                    data-pan={props.pan || undefined}
+                    data-contain={props.contain || undefined}
+                    style={{
+                        '--preview': preview.value,
+                        maxWidth: !source && !props.ratio && props.width ? `${props.width}px` : undefined,
+                    }}
+                >
+                    {source ? (
+                        <picture class={s.picture}>
+                            <source
+                                media={source.media}
+                                srcset={assetPath(source.src)}
+                                width={source.width}
+                                height={source.height}
+                            />
+                            {image}
+                        </picture>
+                    ) : image}
+                </div>
+            )
+        }
     },
 })

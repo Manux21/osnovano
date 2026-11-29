@@ -32,9 +32,9 @@ export const ProjectCard = defineComponent({
             <NuxtLink class={s.root} to={`${ROUTES.projects}/${props.project.slug}`}>
                 <div class={s.media}>
                     <AppImage
-                        src={props.project.cover.src}
-                        width={props.project.cover.width}
-                        height={props.project.cover.height}
+                        src={props.project.cover.preview.src}
+                        width={props.project.cover.preview.width}
+                        height={props.project.cover.preview.height}
                         alt={props.project.title}
                         priority={props.priority}
                         sizes={props.sizes}

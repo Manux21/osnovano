@@ -38,6 +38,10 @@
     aspect-ratio: 4 / 5;
 }
 
+.picture {
+    display: block;
+}
+
 .media {
     position: relative;
     display: block;

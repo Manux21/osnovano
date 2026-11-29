@@ -1,9 +1,19 @@
-import type { TProject, TProjectImage } from '~/types/project'
+import type { TProject, TProjectGalleryImage, TProjectImage } from '~/types/project'
 
 const projectImage = (project: string, file: string, width: number, height: number): TProjectImage => ({
     src: `/images/projects/${project}/${file}.jpg`,
     width,
     height,
+})
+
+const projectCover = (project: string, width: number, height: number): TProject['cover'] => ({
+    ...projectImage(project, 'cover', width, height),
+    preview: projectImage(project, 'cover-preview', 2100, 1400),
+})
+
+const wideGalleryImage = (project: string, file: string, width: number, height: number): TProjectGalleryImage => ({
+    ...projectImage(project, file, width, height),
+    wide: projectImage(project, `${file}-wide`, 2400, 1600),
 })
 
 export const PROJECTS: TProject[] = [
@@ -17,12 +27,12 @@ export const PROJECTS: TProject[] = [
         area: 150,
         excerpt: 'Московская квартира с глубокими оттенками, плавными линиями мебели и выразительными деталями.',
         description: 'Глубокие оттенки придают московской квартире характер, а плавные линии мебели смягчают контраст между светлыми и тёмными поверхностями. В гостиной достаточно выразительных деталей, чтобы она запоминалась, но ни одна не перетягивает на себя всё внимание. Здесь легко оставить городской ритм за дверью и провести вечер в своём темпе.',
-        cover: projectImage('mod', 'cover', 2200, 1772),
+        cover: projectCover('mod', 2200, 1772),
         gallery: [
-            projectImage('mod', '01', 2000, 1597),
-            projectImage('mod', '02', 2000, 1611),
-            projectImage('mod', '03', 1280, 2000),
-            projectImage('mod', '04', 1280, 2000),
+            projectImage('mod', '01-expanded', 2132, 1599),
+            projectImage('mod', '02-expanded', 2148, 1611),
+            projectImage('mod', '03-expanded', 1334, 2001),
+            projectImage('mod', '04-expanded', 1334, 2001),
         ],
     },
     {
@@ -36,11 +46,11 @@ export const PROJECTS: TProject[] = [
         featured: 3,
         excerpt: 'Интерьер загородной резиденции в неоклассическом стиле.',
         description: 'Первое, что замечаешь в этом загородном доме, — лестница. Она притягивает взгляд и помогает почувствовать размах интерьера. Тёплая палитра смягчает парадность, поэтому пространство производит впечатление с порога, но остаётся по-домашнему гостеприимным. В таком доме одинаково естественно принимать гостей и проводить время в кругу близких.',
-        cover: projectImage('agalarovo', 'cover', 2200, 933),
+        cover: projectCover('agalarovo', 2200, 933),
         gallery: [
             projectImage('agalarovo', '01', 2000, 2000),
             projectImage('agalarovo', '02', 2000, 1528),
-            projectImage('agalarovo', '03', 2000, 1618),
+            wideGalleryImage('agalarovo', '03-expanded', 2160, 1620),
         ],
     },
     {
@@ -53,11 +63,11 @@ export const PROJECTS: TProject[] = [
         area: 1100,
         excerpt: 'Интерьер загородного дома с приглушёнными оттенками и мягкими формами.',
         description: 'В этом загородном доме простор ощущается как свобода, а не как дистанция. Мягкие формы и приглушённые оттенки уравновешивают масштаб, позволяя заметить фактуры и нюансы отделки. Вместо торжественности на первый план выходит ощущение дома, в котором приятно и побыть одному, и собраться с близкими.',
-        cover: projectImage('barvikha', 'cover', 2200, 1340),
+        cover: projectCover('barvikha', 2200, 1340),
         gallery: [
             projectImage('barvikha', '01', 2000, 2000),
             projectImage('barvikha', '02', 1342, 2000),
-            projectImage('barvikha', '03', 1437, 2000),
+            wideGalleryImage('barvikha', '03', 1437, 2000),
         ],
     },
     {
@@ -70,11 +80,11 @@ export const PROJECTS: TProject[] = [
         area: 980,
         excerpt: 'Курортный SPA-комплекс с тёплой палитрой и мягким светом.',
         description: 'Мягкий свет и тёплая палитра задают спокойный тон уже с первых минут. В интерьере нет резких контрастов: взгляд ни за что не цепляется, и темп сам собой замедляется. Так отдых начинается ещё до процедур — просто с ощущения, что здесь некуда спешить.',
-        cover: projectImage('mriya-spa', 'cover', 2200, 1238),
+        cover: projectCover('mriya-spa', 2200, 1238),
         gallery: [
             projectImage('mriya-spa', '01', 2000, 2000),
             projectImage('mriya-spa', '02', 1200, 2000),
-            projectImage('mriya-spa', '03', 1316, 2000),
+            wideGalleryImage('mriya-spa', '03', 1316, 2000),
         ],
     },
     {
@@ -87,11 +97,11 @@ export const PROJECTS: TProject[] = [
         area: 155,
         excerpt: 'Московская квартира с округлыми формами и спокойными природными оттенками.',
         description: 'В этой московской квартире настроение задают округлые формы и спокойные природные оттенки. Они смягчают геометрию пространства и делают гостиную располагающей: хочется устроиться поудобнее, пригласить друзей или провести вечер с книгой. Это интерьер не только для красивого кадра, но и для удовольствия от самых обычных домашних моментов.',
-        cover: projectImage('silver-park', 'cover', 2200, 1238),
+        cover: projectCover('silver-park', 2200, 1238),
         gallery: [
             projectImage('silver-park', '01', 2000, 2000),
             projectImage('silver-park', '02', 1271, 2000),
-            projectImage('silver-park', '03', 1038, 2000),
+            wideGalleryImage('silver-park', '03-expanded', 1200, 2000),
         ],
     },
     {
@@ -104,7 +114,7 @@ export const PROJECTS: TProject[] = [
         area: 152,
         excerpt: 'Пентхаус с большими окнами и интерьерами в глубоких оттенках.',
         description: 'В этом пентхаусе большие окна и глубокие оттенки работают на контрасте. Дневной свет добавляет простора, а насыщенная палитра сохраняет ощущение уединения. Интерьер не пытается соперничать с городом за внимание: он даёт возможность наблюдать за его ритмом со стороны и возвращаться к своему.',
-        cover: projectImage('skyward', 'cover', 1643, 2200),
+        cover: projectCover('skyward', 1643, 2200),
         gallery: [
             projectImage('skyward', '01', 1611, 2000),
             projectImage('skyward', '02', 1480, 2000),
@@ -121,7 +131,7 @@ export const PROJECTS: TProject[] = [
         featured: 1,
         excerpt: 'Загородный SPA-комплекс с бассейном, выразительными формами и мягким светом.',
         description: 'В этом СПА сам интерьер становится частью впечатления. Выразительные формы притягивают взгляд, а мягкий свет подчёркивает их, сохраняя спокойную атмосферу. Здесь хочется не просто записаться на процедуру, а выделить время для полноценного отдыха: прийти без спешки, оглядеться и провести визит в своём темпе.',
-        cover: projectImage('spa-marfino', 'cover', 2200, 1237),
+        cover: projectCover('spa-marfino', 2200, 1237),
         gallery: [
             projectImage('spa-marfino', '01', 1600, 2000),
             projectImage('spa-marfino', '02', 1600, 2000),
@@ -139,11 +149,11 @@ export const PROJECTS: TProject[] = [
         area: 630,
         excerpt: 'Конгресс-холл с чёткой геометрией и тёплой палитрой.',
         description: 'Чёткие линии придают конгресс-холлу собранность, а тёплые оттенки снимают излишнюю официальность. Интерьер задаёт деловой тон, но не напоминает формальный зал, из которого хочется уйти сразу после окончания программы. Он уместен и в момент, когда всё внимание на выступлении, и когда участники продолжают разговор в перерыве.',
-        cover: projectImage('common-ground', 'cover', 2200, 1238),
+        cover: projectCover('common-ground', 2200, 1238),
         gallery: [
             projectImage('common-ground', '01', 1597, 2000),
             projectImage('common-ground', '02', 1392, 2000),
-            projectImage('common-ground', '03', 1600, 2000),
+            wideGalleryImage('common-ground', '03', 1600, 2000),
         ],
     },
     {
@@ -156,7 +166,7 @@ export const PROJECTS: TProject[] = [
         area: 375,
         excerpt: 'Ресторан с глубокими оттенками и приглушённым светом.',
         description: 'Глубокие тёплые оттенки и приглушённый свет задают настроение ужина, на который приходят без спешки. Интерьер выразителен, но не отвлекает от того, ради чего собираются за столом: еды, компании и разговора. Это ресторан, где и после ужина хочется заказать ещё что-нибудь и остаться подольше.',
-        cover: projectImage('stay-awhile', 'cover', 2200, 1760),
+        cover: projectCover('stay-awhile', 2200, 1760),
         gallery: [
             projectImage('stay-awhile', '01', 1400, 2000),
             projectImage('stay-awhile', '02', 1400, 2000),
@@ -176,7 +186,7 @@ export const PROJECTS: TProject[] = [
         area: 180,
         excerpt: 'Частный интерьер в клубном доме со светлым фоном и тёплыми акцентами.',
         description: 'Светлый фон и тёплые акценты придают частному интерьеру в клубном доме спокойный, но не безликий характер. Здесь нет нарочитой парадности: внимание остаётся на сочетании оттенков и деталей, которые приятно замечать постепенно. Это пространство, куда хочется возвращаться после насыщенного дня и где легко почувствовать себя дома.',
-        cover: projectImage('inner-circle', 'cover', 2200, 1237),
+        cover: projectCover('inner-circle', 2200, 1237),
         gallery: [
             projectImage('inner-circle', '01', 1667, 2000),
             projectImage('inner-circle', '02', 1667, 2000),
@@ -194,7 +204,7 @@ export const PROJECTS: TProject[] = [
         area: 250,
         excerpt: 'Бизнес-зал аэропорта с мягким светом и местами для работы и отдыха.',
         description: 'В этом бизнес-зале привычный аэропортовый сценарий меняется: ожидание вылета становится паузой, которой можно распорядиться по-своему. Мягкие кресла и тёплый свет располагают к тому, чтобы ответить на пару писем, выпить кофе или просто отдохнуть перед дорогой. Интерьер помогает ненадолго выйти из общего ритма терминала.',
-        cover: projectImage('interlude', 'cover', 2200, 1237),
+        cover: projectCover('interlude', 2200, 1237),
         gallery: [
             projectImage('interlude', '01', 1400, 2000),
             projectImage('interlude', '02', 1600, 2000),
@@ -212,7 +222,7 @@ export const PROJECTS: TProject[] = [
         area: 600,
         excerpt: 'Загородный дом с выразительным силуэтом и протяжёнными линиями фасада.',
         description: 'Протяжённые линии задают характер загородного дома: в нём чувствуется размах, но здание не выглядит тяжёлым. Выразительность здесь строится на пропорциях и силуэте, а не на количестве деталей. За счёт этого дом хорошо читается с первого взгляда и остаётся узнаваемым без броского декора.',
-        cover: projectImage('low-horizon', 'cover', 2200, 1467),
+        cover: projectCover('low-horizon', 2200, 1467),
         gallery: [
             projectImage('low-horizon', '01', 1800, 2000),
             projectImage('low-horizon', '02', 1800, 2000),
@@ -230,12 +240,12 @@ export const PROJECTS: TProject[] = [
         area: 2300,
         excerpt: 'Здание фармацевтической компании с чётким ритмом фасада.',
         description: 'Повторяющиеся элементы фасада собирают крупное здание в цельный объём и задают ему ясный ритм. Архитектура выглядит сдержанно, но не безлико: вместо эффектных жестов работают пропорции и точность линий. Для здания фармацевтической компании это уместный образ — деловой, уверенный и без лишней демонстративности.',
-        cover: projectImage('measured-rhythm', 'cover', 2200, 1238),
+        cover: projectCover('measured-rhythm', 2200, 1238),
         gallery: [
             projectImage('measured-rhythm', '01', 2000, 1125),
             projectImage('measured-rhythm', '02', 1500, 2000),
             projectImage('measured-rhythm', '03', 1500, 2000),
-            projectImage('measured-rhythm', '04', 1500, 2000),
+            wideGalleryImage('measured-rhythm', '04', 1500, 2000),
         ],
     },
     {
@@ -249,13 +259,13 @@ export const PROJECTS: TProject[] = [
         featured: 2,
         excerpt: 'Здание на Петровке, вписанное в масштаб московской улицы.',
         description: 'Фасад на Петровке обращает на себя внимание пропорциями и ритмом, не нарушая привычный масштаб улицы. У здания есть собственный характер, но для этого ему не нужно спорить с соседними домами. Главная сила проекта именно в этом равновесии: архитектура заметна сама по себе и при этом естественно читается как часть Москвы.',
-        cover: projectImage('street-portrait', 'cover', 2200, 1238),
+        cover: projectCover('street-portrait', 2200, 1238),
         gallery: [
             projectImage('street-portrait', '01', 2000, 800),
-            projectImage('street-portrait', '02', 2000, 2000),
+            wideGalleryImage('street-portrait', '02', 2000, 2000),
             projectImage('street-portrait', '03', 2000, 1120),
             projectImage('street-portrait', '04', 2000, 800),
-            projectImage('street-portrait', '05', 2000, 2000),
+            wideGalleryImage('street-portrait', '05', 2000, 2000),
         ],
     },
     {
@@ -268,7 +278,7 @@ export const PROJECTS: TProject[] = [
         area: 21,
         excerpt: 'Садовый павильон с открытой кухней и местом для обедов на воздухе.',
         description: 'Небольшой павильон превращает время на участке в часть повседневной жизни. Не нужно устраивать большой приём, чтобы им воспользоваться: здесь можно собраться с близкими, пообедать на воздухе или задержаться вечером за разговором. Всего 21 м², а у дома появляется ещё одно место, где хочется проводить время.',
-        cover: projectImage('rublevsky-pavilion', 'cover', 2200, 1238),
+        cover: projectCover('rublevsky-pavilion', 2200, 1238),
         gallery: [
             projectImage('rublevsky-pavilion', '01', 1600, 2000),
             projectImage('rublevsky-pavilion', '02', 1600, 2000),

@@ -6,6 +6,8 @@ export type TProjectImage = {
     height: number
 }
 
+export type TProjectGalleryImage = TProjectImage & { wide?: TProjectImage }
+
 export type TProject = {
     id: string
     slug: string
@@ -17,7 +19,7 @@ export type TProject = {
     area?: number
     excerpt: string
     description: string
-    cover: TProjectImage
-    gallery: TProjectImage[]
+    cover: TProjectImage & { preview: TProjectImage }
+    gallery: TProjectGalleryImage[]
     featured?: number
 }
