@@ -1,9 +1,10 @@
-import { defineComponent, ref } from 'vue'
+import { defineComponent, nextTick, onMounted, ref } from 'vue'
 
 import { PageContainer } from '~/components/layout/page-container/page-container'
 import { Button } from '~/components/ui/button/button'
 import { TextView } from '~/components/ui/text-view/text-view'
 import { ROUTES } from '~/constants/routes'
+import { prefersReducedMotion } from '~/utils/motion'
 
 import s from './hero-section.module.css'
 
@@ -20,86 +21,88 @@ export const HeroSection = defineComponent({
 
     setup() {
         const assetPath = useAssetPath()
-        const dialog = ref<HTMLDialogElement | null>(null)
-        const activeVideo = ref<number | null>(null)
+        const showVideos = ref(false)
+        const activeVideoIndex = ref(0)
+        const videoElements = ref<Array<HTMLVideoElement | null>>([])
 
-        function openVideo() {
-            dialog.value?.showModal()
-            activeVideo.value = 0
-        }
+        async function switchToVideo(nextIndex: number) {
+            const currentIndex = activeVideoIndex.value
+            const currentVideo = videoElements.value[currentIndex]
+            const nextVideo = videoElements.value[nextIndex]
 
-        function nextVideo() {
-            const index = activeVideo.value
-            if (index !== null && index + 1 < HERO_VIDEOS.length) {
-                activeVideo.value = index + 1
+            if (!nextVideo) return
+
+            try {
+                nextVideo.currentTime = 0
+                await nextVideo.play()
+                activeVideoIndex.value = nextIndex
+                await nextTick()
+                currentVideo?.pause()
+                if (currentVideo) currentVideo.currentTime = 0
+            } catch {
+                const fallbackIndex = (nextIndex + 1) % HERO_VIDEOS.length
+                if (fallbackIndex !== currentIndex) await switchToVideo(fallbackIndex)
             }
         }
 
+        function playNextVideo() {
+            void switchToVideo((activeVideoIndex.value + 1) % HERO_VIDEOS.length)
+        }
+
+        onMounted(async () => {
+            if (prefersReducedMotion()) return
+
+            showVideos.value = true
+            await nextTick()
+            await videoElements.value[0]?.play().catch(() => {
+                // Keep the poster visible if autoplay is blocked.
+            })
+        })
+
         return () => (
-            <section class={s.root}>
-                <PageContainer class={s.layout}>
-                    <div class={s.content}>
-                        <TextView tag="h1" variant="title" class={s.title}>
-                            От идеи — к{'\u00a0'}пространству для жизни
-                        </TextView>
-                        <TextView variant="lead">
-                            Архитектурное бюро в Москве. Проектируем дома, интерьеры и общественные пространства.
-                        </TextView>
-                        <div class={s.actions}>
-                            <Button to={ROUTES.projects} arrow>Смотреть проекты</Button>
-                            <Button variant="inline" aria-haspopup="dialog" onClick={openVideo}>
-                                Видео бюро
-                            </Button>
+            <section class={s.root} data-header-tone="dark">
+                <div
+                    class={s.scene}
+                    style={{ '--hero-poster': `url(${assetPath('/images/home/hero.jpg')})` }}
+                    aria-hidden="true"
+                >
+                    {showVideos.value && HERO_VIDEOS.map((video, index) => (
+                        <video
+                            key={video}
+                            ref={(element) => {
+                                videoElements.value[index] = element as HTMLVideoElement | null
+                            }}
+                            class={[s.video, index === activeVideoIndex.value && s.videoActive]}
+                            src={assetPath(video)}
+                            autoplay={index === 0}
+                            muted
+                            playsinline
+                            preload={index === 0 ? 'auto' : 'none'}
+                            poster={index === 0 ? assetPath('/images/home/hero.jpg') : undefined}
+                            onEnded={index === activeVideoIndex.value ? playNextVideo : undefined}
+                        />
+                    ))}
+                    <span class={s.photoVeil} />
+                </div>
+                <PageContainer>
+                    <div class={s.frame}>
+                        <div class={s.content}>
+                            <h1 class={s.heroTitle}>
+                                <span>От идеи —</span>
+                                <span>к{'\u00a0'}пространству</span>
+                                <span>для жизни</span>
+                            </h1>
+                            <TextView class={s.description} variant="lead">
+                                Архитектурное бюро в Москве. Проектируем дома, интерьеры и общественные пространства.
+                            </TextView>
+                            <div class={s.actions}>
+                                <Button to={ROUTES.projects} variant="outline" arrow>
+                                    Смотреть проекты
+                                </Button>
+                            </div>
                         </div>
                     </div>
-                    <figure class={s.media}>
-                        <picture>
-                            <source
-                                media="(max-width: 699px)"
-                                srcset={assetPath('/images/home/petrovka-square.webp')}
-                                width="960"
-                                height="960"
-                            />
-                            <img
-                                src={assetPath('/images/home/petrovka-wide.webp')}
-                                width="1600"
-                                height="900"
-                                alt="Каменный фасад здания на Петровке"
-                                fetchpriority="high"
-                            />
-                        </picture>
-                        <figcaption class={s.caption}>
-                            <Button to={`${ROUTES.projects}/street-portrait`} variant="inline" arrow>
-                                Петровка, Москва
-                            </Button>
-                        </figcaption>
-                    </figure>
                 </PageContainer>
-                <dialog
-                    class={s.dialog}
-                    ref={dialog}
-                    aria-labelledby="hero-video-title"
-                    onClose={() => { activeVideo.value = null }}
-                >
-                    <div class={s.dialogHeader}>
-                        <TextView tag="h2" variant="subheading" id="hero-video-title">Видео бюро</TextView>
-                        <Button variant="inline" autofocus onClick={() => dialog.value?.close()}>
-                            Закрыть
-                        </Button>
-                    </div>
-                    {activeVideo.value !== null && (
-                        <video
-                            class={s.video}
-                            key={activeVideo.value}
-                            src={assetPath(HERO_VIDEOS[activeVideo.value])}
-                            controls
-                            playsinline
-                            autoplay
-                            muted
-                            onEnded={nextVideo}
-                        />
-                    )}
-                </dialog>
             </section>
         )
     },
