@@ -38,16 +38,12 @@
     }
 }
 
-@supports (animation-timeline: view()) {
-    .word {
-        animation: light linear both;
-        animation-timeline: view();
-        animation-range: cover calc(20% + var(--index) * 1.4%) cover calc(32% + var(--index) * 1.4%);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
+@media (min-width: 800px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
         .word {
-            animation: none;
+            animation: light linear both;
+            animation-timeline: view();
+            animation-range: cover calc(20% + var(--index) * 1.4%) cover calc(32% + var(--index) * 1.4%);
         }
     }
 }

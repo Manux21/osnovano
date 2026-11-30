@@ -72,17 +72,15 @@ export const ProjectPage = defineComponent({
                         </Reveal>
                     </PageContainer>
                     <PageContainer>
-                        <Reveal
-                            class={s.cover}
-                            effect="fade"
-                            style={{ '--cover-width': `calc(82svh * ${current.cover.width / current.cover.height})` }}
-                        >
+                        <Reveal class={s.cover} effect="fade">
                             <AppImage
                                 src={current.cover.src}
                                 width={current.cover.width}
                                 height={current.cover.height}
                                 alt={current.title}
                                 priority
+                                fillWidth
+                                contain
                             />
                         </Reveal>
                         <ProjectMeta project={current} />

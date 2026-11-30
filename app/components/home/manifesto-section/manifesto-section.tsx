@@ -2,6 +2,7 @@ import { defineComponent } from 'vue'
 
 import { BlueprintField } from '~/components/graphics/blueprint-field/blueprint-field'
 import { PageContainer } from '~/components/layout/page-container/page-container'
+import { Reveal } from '~/components/ui/reveal/reveal'
 import { TextView } from '~/components/ui/text-view/text-view'
 import { PRINCIPLES } from '~/data/principles'
 
@@ -18,7 +19,7 @@ export const ManifestoSection = defineComponent({
                     <BlueprintField />
                 </div>
                 <PageContainer class={s.panel}>
-                    <div class={s.layout}>
+                    <Reveal class={s.layout} effect="fade">
                         <div class={s.head}>
                             <TextView tag="span" variant="label">Манифест</TextView>
                         </div>
@@ -33,13 +34,13 @@ export const ManifestoSection = defineComponent({
                                 </span>
                             ))}
                         </TextView>
-                    </div>
+                    </Reveal>
                     <div class={s.grid}>
-                        {PRINCIPLES.map((principle) => (
-                            <article class={s.item} key={principle.id}>
+                        {PRINCIPLES.map((principle, index) => (
+                            <Reveal tag="article" class={s.item} key={principle.id} effect="fade" step={index + 1}>
                                 <TextView tag="h3" variant="subheading">{principle.title}</TextView>
                                 <TextView variant="caption">{principle.text}</TextView>
-                            </article>
+                            </Reveal>
                         ))}
                     </div>
                 </PageContainer>

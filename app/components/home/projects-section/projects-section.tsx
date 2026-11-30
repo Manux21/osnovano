@@ -4,6 +4,7 @@ import { PageContainer } from '~/components/layout/page-container/page-container
 import { ProjectCard } from '~/components/project/project-card/project-card'
 import { FEATURED_SIZES } from '~/components/project/project-grid/constants'
 import { Button } from '~/components/ui/button/button'
+import { Reveal } from '~/components/ui/reveal/reveal'
 import { TextView } from '~/components/ui/text-view/text-view'
 import { ROUTES } from '~/constants/routes'
 import { prefersReducedMotion } from '~/utils/motion'
@@ -61,7 +62,7 @@ export const ProjectsSection = defineComponent({
         return () => (
             <section aria-labelledby="featured-projects-title">
                 <PageContainer>
-                    <header class={s.header}>
+                    <Reveal tag="header" class={s.header}>
                         <div class={s.heading}>
                             <TextView tag="h2" variant="heading" id="featured-projects-title">Реализованные проекты</TextView>
                             <TextView variant="lead">
@@ -93,22 +94,24 @@ export const ProjectsSection = defineComponent({
                                 </button>
                             </div>
                         </div>
-                    </header>
-                    <ul
-                        ref={track}
-                        id="home-projects"
-                        class={s.track}
-                        aria-label="Реализованные проекты"
-                        tabIndex={0}
-                        onScroll={updateArrows}
-                        onKeydown={handleTrackKey}
-                    >
-                        {slides.map((project, index) => (
-                            <li class={s.slide} key={project.id}>
-                                <ProjectCard project={project} showExcerpt priority={index === 0} sizes={FEATURED_SIZES[0]} />
-                            </li>
-                        ))}
-                    </ul>
+                    </Reveal>
+                    <Reveal effect="fade" step={1}>
+                        <ul
+                            ref={track}
+                            id="home-projects"
+                            class={s.track}
+                            aria-label="Реализованные проекты"
+                            tabIndex={0}
+                            onScroll={updateArrows}
+                            onKeydown={handleTrackKey}
+                        >
+                            {slides.map((project, index) => (
+                                <li class={s.slide} key={project.id}>
+                                    <ProjectCard project={project} showExcerpt priority={index === 0} sizes={FEATURED_SIZES[0]} />
+                                </li>
+                            ))}
+                        </ul>
+                    </Reveal>
                 </PageContainer>
             </section>
         )

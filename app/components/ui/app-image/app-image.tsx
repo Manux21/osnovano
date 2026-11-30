@@ -42,6 +42,7 @@ export const AppImage = defineComponent({
         width: Number,
         height: Number,
         contain: Boolean,
+        fillWidth: Boolean,
     },
 
     setup(props) {
@@ -77,7 +78,7 @@ export const AppImage = defineComponent({
                     data-contain={props.contain || undefined}
                     style={{
                         '--preview': preview.value,
-                        maxWidth: !source && !props.ratio && props.width ? `${props.width}px` : undefined,
+                        maxWidth: !props.fillWidth && !source && !props.ratio && props.width ? `${props.width}px` : undefined,
                     }}
                 >
                     {source ? (
