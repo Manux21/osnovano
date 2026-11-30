@@ -158,6 +158,18 @@
     }
 }
 
+@media (max-width: 800px) {
+    .actions {
+        justify-self: stretch;
+    }
+
+    .actions > a {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
 @media (max-width: 520px) {
     .description {
         font-size: 1rem;
