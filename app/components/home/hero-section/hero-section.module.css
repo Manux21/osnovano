@@ -126,6 +126,10 @@
 }
 
 @media (max-width: 899px) {
+    .scene {
+        background-position: 62% center;
+    }
+
     .video {
         object-position: 62% center;
     }

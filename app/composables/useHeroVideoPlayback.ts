@@ -1,6 +1,6 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-const PLAYBACK_QUERY = '(width > 800px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+const PLAYBACK_QUERY = '(prefers-reduced-motion: no-preference)'
 
 export function useHeroVideoPlayback() {
     const enabled = ref(false)
