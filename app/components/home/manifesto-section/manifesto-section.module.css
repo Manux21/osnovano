@@ -1,13 +1,13 @@
 .root {
     position: relative;
     isolation: isolate;
-    padding-block: var(--section-space);
-    margin-top: var(--block-space);
-    overflow: clip;
 }
 
-.root[data-theme] {
-    background: transparent;
+.art {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
 }
 
 .panel {
@@ -55,7 +55,7 @@
 .grid {
     display: grid;
     gap: var(--space-lg);
-    margin-top: var(--home-heading-gap, var(--block-space));
+    margin-top: var(--heading-space);
     padding-top: var(--space-sm);
     border-top: 1px solid var(--line);
 }
@@ -87,7 +87,7 @@
 
 @media (min-width: 900px) {
     .layout {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-columns: var(--grid-columns);
         gap: var(--gutter);
     }
 

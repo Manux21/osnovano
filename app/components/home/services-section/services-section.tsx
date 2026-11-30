@@ -2,7 +2,6 @@ import { defineComponent } from 'vue'
 
 import { PageContainer } from '~/components/layout/page-container/page-container'
 import { AppImage } from '~/components/ui/app-image/app-image'
-import { SectionHeading } from '~/components/ui/section-heading/section-heading'
 import { TextView } from '~/components/ui/text-view/text-view'
 import { SERVICES } from '~/data/services'
 import { ROUTES } from '~/constants/routes'
@@ -27,38 +26,45 @@ export const ServicesSection = defineComponent({
         }))
 
         return () => (
-            <section class={s.root} id="services">
+            <section id="services" aria-labelledby="services-title">
                 <PageContainer>
-                    <SectionHeading
-                        index="Направления"
-                        title="Берём проект целиком"
-                        description="От первой посадки до авторского надзора. Состав разделов собираем под задачу, а не под шаблон."
-                    />
-                    <div class={s.list}>
-                        {cards.map(({ service, image }) => (
-                            <NuxtLink
-                                key={service.id}
-                                class={s.item}
-                                to={{ path: ROUTES.projects, query: { category: service.id } }}
-                            >
-                                {image && (
-                                    <AppImage
-                                        src={image.src}
-                                        width={image.width}
-                                        height={image.height}
-                                        alt=""
-                                        sizes="(min-width: 900px) 33vw, 100vw"
-                                    />
-                                )}
-                                <div class={s.body}>
-                                    <TextView tag="h3" variant="subheading">{service.title}</TextView>
-                                    <TextView variant="caption">{service.description}</TextView>
-                                    <span class={s.link}>
-                                        Смотреть проекты <span aria-hidden="true">↗</span>
-                                    </span>
-                                </div>
-                            </NuxtLink>
-                        ))}
+                    <div class={s.layout}>
+                        <header class={s.heading}>
+                            <TextView tag="p" variant="label">Направления</TextView>
+                            <TextView tag="h2" variant="heading" id="services-title">Берём проект целиком</TextView>
+                            <TextView variant="lead" class={s.intro}>
+                                От первой посадки до авторского надзора. Состав разделов собираем под задачу, а не под шаблон.
+                            </TextView>
+                        </header>
+                        <ul class={s.list}>
+                            {cards.map(({ service, image }) => (
+                                <li key={service.id}>
+                                    <NuxtLink
+                                        class={s.item}
+                                        to={{ path: ROUTES.projects, query: { category: service.id } }}
+                                        aria-label={`Смотреть проекты по направлению «${service.title}»`}
+                                    >
+                                        <div class={s.copy}>
+                                            <TextView tag="h3" variant="subheading">{service.title}</TextView>
+                                            <TextView variant="body">{service.description}</TextView>
+                                        </div>
+                                        <div class={s.visual} aria-hidden="true">
+                                            {image && (
+                                                <AppImage
+                                                    class={s.media}
+                                                    src={image.src}
+                                                    width={image.width}
+                                                    height={image.height}
+                                                    alt=""
+                                                    sizes="(min-width: 1080px) 260px, (min-width: 700px) 28vw, 24vw"
+                                                />
+                                            )}
+                                            <span class={s.arrow}>→</span>
+                                        </div>
+                                    </NuxtLink>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </PageContainer>
             </section>

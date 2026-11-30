@@ -29,9 +29,7 @@ body {
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-site);
-    font-optical-sizing: none;
-    font-variation-settings: 'opsz' 32;
-    font-size: 1.0625rem;
+    font-size: var(--type-body);
     line-height: 1.6;
     font-synthesis: none;
     -webkit-font-smoothing: antialiased;

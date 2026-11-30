@@ -29,7 +29,11 @@ export const ProjectCard = defineComponent({
 
     setup(props) {
         return () => (
-            <NuxtLink class={s.root} to={`${ROUTES.projects}/${props.project.slug}`}>
+            <NuxtLink
+                class={s.root}
+                to={`${ROUTES.projects}/${props.project.slug}`}
+                data-excerpt={props.showExcerpt || undefined}
+            >
                 <div class={s.media}>
                     <AppImage
                         src={props.project.cover.preview.src}
@@ -42,7 +46,7 @@ export const ProjectCard = defineComponent({
                 </div>
                 <div class={s.content}>
                     <div class={s.line}>
-                        <TextView tag="h3" variant="subheading">
+                        <TextView tag={props.showExcerpt ? 'h3' : 'h2'} variant="subheading">
                             {props.project.title}
                         </TextView>
                         <span class={s.arrow} aria-hidden="true">→</span>

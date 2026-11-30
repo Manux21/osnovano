@@ -1,11 +1,11 @@
 .root {
-    padding-top: clamp(48px, 8vw, 120px);
+    padding-top: var(--page-intro-space);
     padding-bottom: var(--section-space);
 }
 
 .header {
     display: grid;
-    gap: var(--space-md);
+    gap: var(--space-xs);
     justify-items: start;
     padding-bottom: var(--block-space);
 }
@@ -21,11 +21,12 @@
     padding-block: var(--space-sm);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    margin-bottom: var(--block-space);
+    margin-bottom: var(--heading-space);
 }
 
 .filter {
-    padding: 10px 16px;
+    min-height: 44px;
+    padding: var(--space-2xs) var(--space-xs);
     border: 1px solid var(--line);
     color: var(--fg-muted);
     transition:

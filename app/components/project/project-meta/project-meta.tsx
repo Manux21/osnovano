@@ -20,18 +20,18 @@ export const ProjectMeta = defineComponent({
         return () => (
             <dl class={s.root}>
                 <div class={s.item}>
-                    <dt class={s.label}>Место</dt>
+                    <TextView tag="dt" variant="label">Место</TextView>
                     <TextView tag="dd" variant="subheading">{props.project.location}</TextView>
                 </div>
                 {props.project.year && (
                     <div class={s.item}>
-                        <dt class={s.label}>Год</dt>
+                        <TextView tag="dt" variant="label">Год</TextView>
                         <TextView tag="dd" variant="subheading">{props.project.year}</TextView>
                     </div>
                 )}
                 {props.project.area && (
                     <div class={s.item}>
-                        <dt class={s.label}>Площадь</dt>
+                        <TextView tag="dt" variant="label">Площадь</TextView>
                         <TextView tag="dd" variant="subheading">{formatArea(props.project.area)}</TextView>
                     </div>
                 )}

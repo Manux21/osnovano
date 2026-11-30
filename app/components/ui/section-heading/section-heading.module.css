@@ -3,7 +3,7 @@
     gap: var(--space-xs);
     padding-top: var(--space-xs);
     border-top: 1px solid var(--line);
-    margin-bottom: var(--home-heading-gap, var(--block-space));
+    margin-bottom: var(--heading-space);
 }
 
 .index,
