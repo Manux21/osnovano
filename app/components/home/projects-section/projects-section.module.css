@@ -75,6 +75,17 @@
     outline-offset: -2px;
 }
 
+@media (width < 700px) {
+    .header {
+        margin-bottom: var(--space-md);
+    }
+
+    .actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
 @media (min-width: 800px) {
     .track {
         grid-auto-columns: calc((100% - var(--gutter)) / 2);

@@ -58,7 +58,7 @@ export const ProjectCard = defineComponent({
                         <TextView tag="span" variant="label">
                             {CATEGORY_LABELS[props.project.category]}
                         </TextView>
-                        <TextView tag="span" variant="label">
+                        <TextView tag="span" variant="label" class={s.location}>
                             {props.project.location}{props.project.year ? ` — ${props.project.year}` : ''}
                         </TextView>
                     </div>

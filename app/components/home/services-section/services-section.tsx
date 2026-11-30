@@ -57,7 +57,8 @@ export const ServicesSection = defineComponent({
                                                     width={image.width}
                                                     height={image.height}
                                                     alt=""
-                                                    sizes="(min-width: 1080px) 260px, (min-width: 700px) 28vw, 24vw"
+                                                    contain
+                                                    sizes="(min-width: 1080px) 260px, (min-width: 700px) 28vw, 100vw"
                                                 />
                                             )}
                                             <span class={s.arrow}>→</span>

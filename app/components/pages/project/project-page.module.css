@@ -86,6 +86,17 @@
     margin-top: var(--block-space);
 }
 
+@media (width < 700px) {
+    .header,
+    .body {
+        gap: var(--space-sm);
+    }
+
+    .headTop {
+        margin-bottom: 0;
+    }
+}
+
 @media (min-width: 900px) {
     .body {
         grid-template-columns: var(--grid-columns);

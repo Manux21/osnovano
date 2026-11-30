@@ -58,12 +58,12 @@
 
 @media (max-width: 699px) {
     .top {
-        gap: var(--space-sm);
+        gap: var(--space-md);
         padding-bottom: var(--space-md);
     }
 
     .columns {
-        gap: var(--space-sm);
+        gap: var(--space-md);
     }
 
     .column {

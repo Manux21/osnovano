@@ -39,7 +39,7 @@ export const BlueprintField = defineComponent({
                 <svg
                     class={s.canvas}
                     viewBox={FIELD_VIEW_BOX}
-                    preserveAspectRatio="xMidYMax slice"
+                    preserveAspectRatio="xMidYMid meet"
                     fill="none"
                 >
                     <g class={s.plane}>
