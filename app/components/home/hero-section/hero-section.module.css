@@ -267,10 +267,14 @@
     }
 
     .rail > .projectLink {
+        justify-self: stretch;
+        justify-content: center;
         min-height: 46px;
         padding-inline: var(--space-xs);
         background: #fbf6eb;
         color: #171511;
+        text-align: center;
+        white-space: normal;
     }
 
     .rail > .projectLink::after {
