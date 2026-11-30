@@ -66,7 +66,7 @@ export const AppFooter = defineComponent({
                         <TextView tag="span" variant="label">На доверии</TextView>
                     </div>
                     <TextView class={s.copyright} variant="label">
-                        © {year} {COMPANY.legalName}
+                        © {year} {COMPANY.name}
                     </TextView>
                 </PageContainer>
             </footer>

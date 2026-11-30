@@ -2,7 +2,6 @@ import type { TCompany } from '~/types/company'
 
 export const COMPANY: TCompany = {
     name: 'Основано',
-    legalName: 'ООО «Основано»',
     tagline: 'Архитектурное бюро',
     description:
         'Проектируем здания, интерьеры и среды, в которых конструкция, свет и материал работают как одна система.',
