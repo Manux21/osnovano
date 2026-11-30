@@ -8,12 +8,14 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-sm);
-    margin-bottom: clamp(28px, 4vw, 62px);
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--line);
+    margin-bottom: var(--home-heading-gap, var(--block-space));
 }
 
 .heading {
     display: grid;
-    gap: 0.8rem;
+    gap: var(--space-xs);
 }
 
 .heading > p {

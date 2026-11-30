@@ -55,7 +55,7 @@
 .grid {
     display: grid;
     gap: var(--space-lg);
-    margin-top: var(--block-space);
+    margin-top: var(--home-heading-gap, var(--block-space));
     padding-top: var(--space-sm);
     border-top: 1px solid var(--line);
 }
@@ -73,8 +73,15 @@
     }
 
     .item + .item {
-        padding-left: var(--gutter);
-        border-left: 1px solid var(--line);
+        position: relative;
+    }
+
+    .item + .item::before {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: calc(var(--gutter) / -2);
+        border-inline-start: 1px solid var(--line);
     }
 }
 

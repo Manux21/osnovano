@@ -20,8 +20,9 @@ export const AppHeader = defineComponent({
         const { tone, onMedia } = useHeaderTone(header)
         const { mode } = useAppearance()
         const isDark = computed(() => (isOpen.value ? mode.value === 'dark' : tone.value === 'dark'))
-        const isHome = computed(() => route.path === ROUTES.home)
-        const atHeroStart = computed(() => isHome.value && onMedia.value && !isScrolled.value && !isOpen.value)
+        const atHeroStart = computed(() =>
+            route.path === ROUTES.home && onMedia.value && !isScrolled.value && !isOpen.value,
+        )
 
         function handleToggle() {
             toggle()
@@ -39,7 +40,7 @@ export const AppHeader = defineComponent({
                     atHeroStart.value && s.heroStart,
                 ]}
             >
-                <PageContainer class={isHome.value && s.homeContainer}>
+                <PageContainer>
                     <div class={s.inner}>
                         <NuxtLink class={s.logo} to={ROUTES.home} aria-label="Основано, главная">
                             <Logo />

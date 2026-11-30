@@ -33,11 +33,6 @@
     z-index: 50;
 }
 
-.homeContainer {
-    max-width: none;
-    padding-inline: var(--hero-page-padding);
-}
-
 .heroStart {
     --header-foreground: #fbf6eb;
 

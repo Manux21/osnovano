@@ -31,7 +31,7 @@ export const StatItem = defineComponent({
                 <TextView tag="p" variant="number" class={s.value}>
                     <span ref={target}>{display.value}</span>
                 </TextView>
-                <TextView tag="span" variant="label">{props.label}</TextView>
+                <TextView tag="span" variant="body">{props.label}</TextView>
             </Reveal>
         )
     },

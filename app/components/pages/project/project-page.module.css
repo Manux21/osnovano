@@ -103,6 +103,11 @@
     }
 }
 
+.body p:only-child {
+    grid-column: 1 / -1;
+    max-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .nextRow p,
     .nextArrow {

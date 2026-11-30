@@ -136,7 +136,7 @@ export const HeroSection = defineComponent({
                     ))}
                     <span class={s.photoVeil} />
                 </div>
-                <PageContainer class={s.container}>
+                <PageContainer>
                     <div class={s.frame}>
                         <NuxtLink class={s.wordmark} to={ROUTES.home} aria-label="Основано, главная">
                             <Logo size="full" />

@@ -1,25 +1,88 @@
 .root {
+    --bg: var(--paper-deep);
+    --fg: var(--ink);
+    --fg-muted: color-mix(in srgb, var(--ink) 73%, var(--bg));
+    --line: color-mix(in srgb, var(--ink) 20%, transparent);
+    --line-strong: color-mix(in srgb, var(--ink) 40%, transparent);
+
+    color-scheme: light;
     padding-block: var(--section-space);
 }
 
-.contacts {
+.layout {
     display: grid;
-    align-items: start;
-    gap: var(--space-lg);
-    padding-top: var(--space-sm);
-    border-top: 1px solid var(--line);
+    gap: clamp(1.5rem, 4vw, 3.5rem) var(--gutter);
 }
 
-.email,
+.intro,
+.action,
 .address {
     display: grid;
     justify-items: start;
     gap: var(--space-xs);
 }
 
-@media (min-width: 700px) {
-    .contacts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.intro > span,
+.action > p {
+    color: var(--fg-muted);
+}
+
+.intro > h2 {
+    max-width: 18ch;
+    font-size: clamp(2.75rem, 7.1vw, 6.5rem);
+    font-weight: 520;
+    line-height: 0.97;
+    letter-spacing: -0.046em;
+}
+
+.intro > span {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+}
+
+.action > p {
+    max-width: 28ch;
+}
+
+.action > a > span:first-child {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+}
+
+.address {
+    align-items: baseline;
+    padding-top: clamp(1rem, 2.3vw, 2rem);
+    border-top: 1px solid var(--line);
+}
+
+.address > a > span {
+    font-size: clamp(1.375rem, 2.3vw, 2.125rem);
+    font-weight: 520;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+}
+
+.address > p {
+    font-size: 1.125rem;
+    color: var(--fg-muted);
+}
+
+@media (min-width: 900px) {
+    .layout {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: end;
+    }
+
+    .intro {
+        grid-column: span 2;
+    }
+
+    .address {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--gutter);
     }
 }

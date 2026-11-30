@@ -23,7 +23,6 @@
 
     --max-width: 1520px;
     --page-padding: clamp(20px, 4.4vw, 72px);
-    --hero-page-padding: clamp(20px, 3.61vw, 72px);
     --gutter: clamp(16px, 2.2vw, 32px);
     --header-height: clamp(60px, 4.7vw, 72px);
 

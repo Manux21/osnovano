@@ -7,11 +7,6 @@
     isolation: isolate;
 }
 
-.container {
-    max-width: none;
-    padding-inline: var(--hero-page-padding);
-}
-
 .scene {
     position: absolute;
     inset: 0;
