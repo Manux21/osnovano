@@ -1,10 +1,9 @@
-import { defineComponent, nextTick, onMounted, ref } from 'vue'
+import { defineComponent, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 import { PageContainer } from '~/components/layout/page-container/page-container'
 import { Button } from '~/components/ui/button/button'
 import { TextView } from '~/components/ui/text-view/text-view'
 import { ROUTES } from '~/constants/routes'
-import { prefersReducedMotion } from '~/utils/motion'
 
 import s from './hero-section.module.css'
 
@@ -21,7 +20,7 @@ export const HeroSection = defineComponent({
 
     setup() {
         const assetPath = useAssetPath()
-        const showVideos = ref(false)
+        const showVideos = useHeroVideoPlayback()
         const activeVideoIndex = ref(0)
         const videoElements = ref<Array<HTMLVideoElement | null>>([])
 
@@ -35,11 +34,15 @@ export const HeroSection = defineComponent({
             try {
                 nextVideo.currentTime = 0
                 await nextVideo.play()
+                if (!showVideos.value || nextVideo !== videoElements.value[nextIndex]) return
+
                 activeVideoIndex.value = nextIndex
                 await nextTick()
                 currentVideo?.pause()
                 if (currentVideo) currentVideo.currentTime = 0
             } catch {
+                if (!showVideos.value || nextVideo !== videoElements.value[nextIndex]) return
+
                 const fallbackIndex = (nextIndex + 1) % HERO_VIDEOS.length
                 if (fallbackIndex !== currentIndex) await switchToVideo(fallbackIndex)
             }
@@ -49,15 +52,22 @@ export const HeroSection = defineComponent({
             void switchToVideo((activeVideoIndex.value + 1) % HERO_VIDEOS.length)
         }
 
-        onMounted(async () => {
-            if (prefersReducedMotion()) return
+        watch(showVideos, async (enabled) => {
+            if (!enabled) {
+                videoElements.value.forEach((video) => video?.pause())
+                activeVideoIndex.value = 0
+                return
+            }
 
-            showVideos.value = true
             await nextTick()
+            if (!showVideos.value) return
+
             await videoElements.value[0]?.play().catch(() => {
                 // Keep the poster visible if autoplay is blocked.
             })
         })
+
+        onBeforeUnmount(() => videoElements.value.forEach((video) => video?.pause()))
 
         return () => (
             <section class={s.root} data-header-tone="dark">
@@ -74,6 +84,7 @@ export const HeroSection = defineComponent({
                             }}
                             class={[s.video, index === activeVideoIndex.value && s.videoActive]}
                             src={assetPath(video)}
+                            data-centered={index === 1 || index === 3 ? '' : undefined}
                             autoplay={index === 0}
                             muted
                             playsinline

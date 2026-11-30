@@ -28,6 +28,10 @@
     opacity: 1;
 }
 
+.video[data-centered] {
+    object-position: center center;
+}
+
 .photoVeil {
     position: absolute;
     inset: 0;
