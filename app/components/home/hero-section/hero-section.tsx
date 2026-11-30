@@ -1,10 +1,9 @@
-import { defineComponent, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { defineComponent, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 import { PageContainer } from '~/components/layout/page-container/page-container'
 import { Button } from '~/components/ui/button/button'
 import { Logo } from '~/components/ui/logo/logo'
 import { ROUTES } from '~/constants/routes'
-import { prefersReducedMotion } from '~/utils/motion'
 
 import s from './hero-section.module.css'
 
@@ -15,7 +14,7 @@ export const HeroSection = defineComponent({
 
     setup() {
         const assetPath = useAssetPath()
-        const showVideos = ref(false)
+        const showVideos = useHeroVideoPlayback()
         const activeVideoIndex = ref(0)
         const paused = ref(false)
         const progress = ref(0)
@@ -96,12 +95,19 @@ export const HeroSection = defineComponent({
             }
         }
 
-        onMounted(async () => {
-            if (prefersReducedMotion()) return
+        watch(showVideos, async (enabled) => {
+            if (!enabled) {
+                selection++
+                pendingVideoIndex = undefined
+                videoElements.forEach((video) => video?.pause())
+                activeVideoIndex.value = 0
+                paused.value = false
+                progress.value = 0
+                return
+            }
 
-            showVideos.value = true
             await nextTick()
-            void playCurrentVideo()
+            if (showVideos.value) void playCurrentVideo()
         })
 
         onBeforeUnmount(() => {
@@ -124,6 +130,7 @@ export const HeroSection = defineComponent({
                             }}
                             class={[s.video, index === activeVideoIndex.value && s.videoActive]}
                             src={assetPath(`/video/${video}.mp4`)}
+                            data-centered={index === 1 || index === 3 ? '' : undefined}
                             muted
                             playsinline
                             preload={index === 0 ? 'auto' : 'none'}

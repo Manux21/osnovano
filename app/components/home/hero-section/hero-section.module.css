@@ -31,6 +31,10 @@
     opacity: 1;
 }
 
+.video[data-centered] {
+    object-position: center center;
+}
+
 .photoVeil {
     position: absolute;
     inset: 0;
@@ -251,10 +255,6 @@
 }
 
 @media (max-width: 800px) {
-    .video {
-        object-position: 58% center;
-    }
-
     .photoVeil {
         background:
             linear-gradient(180deg, rgb(18 16 13 / 82%), rgb(18 16 13 / 36%) 23%, transparent 44%),
@@ -283,22 +283,6 @@
 
     .rail > .projectLink:active {
         background: #eae3d6;
-    }
-
-    .reel {
-        justify-self: start;
-    }
-}
-
-@media (min-width: 620px) and (max-width: 800px) {
-    .rail {
-        grid-template-columns: minmax(0, 1fr) minmax(0, min(300px, 42%));
-        column-gap: 20px;
-    }
-
-    .reel {
-        grid-area: 1 / 2 / span 2;
-        justify-self: end;
     }
 }
 
