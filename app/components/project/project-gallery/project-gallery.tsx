@@ -49,10 +49,11 @@ export const ProjectGallery = defineComponent({
                         class={s.row}
                         key={row[0].src}
                         data-pair={row.length === 2 || undefined}
-                        data-full={(row.length === 1 && (row[0].wide || row[0].ratio >= WIDE_FRAME_RATIO)) ? true : undefined}
                         style={{
-                            '--row-columns': row.map((image) => `minmax(0, ${image.ratio}fr)`).join(' '),
-                            '--row-ratio': row.reduce((total, image) => total + image.ratio, 0),
+                            '--row-columns': row.map((image) => {
+                                const source = image.wide ?? image
+                                return `minmax(0, ${source.width / source.height}fr)`
+                            }).join(' '),
                         }}
                     >
                         {row.map((image) => (
@@ -61,7 +62,6 @@ export const ProjectGallery = defineComponent({
                                 class={s.item}
                                 key={image.src}
                                 effect="fade"
-                                style={{ '--frame-ratio': image.ratio }}
                             >
                                 <AppImage
                                     src={image.src}
@@ -69,6 +69,8 @@ export const ProjectGallery = defineComponent({
                                     height={image.height}
                                     alt={`${props.title}, кадр ${image.index + 1}`}
                                     pictureSource={image.wide && { ...image.wide, media: '(min-width: 800px)' }}
+                                    fillWidth
+                                    contain
                                 />
                             </Reveal>
                         ))}

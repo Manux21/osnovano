@@ -5,20 +5,12 @@
 }
 
 .item {
-    width: min(100%, calc(82svh * var(--frame-ratio)));
     min-width: 0;
-    margin: 0 auto;
+    margin: 0;
 }
 
 @media (min-width: 800px) {
     .row[data-pair] {
-        width: min(100%, calc(82svh * var(--row-ratio) + var(--gutter)));
-        margin-inline: auto;
         grid-template-columns: var(--row-columns);
-    }
-
-    .row[data-pair] .item,
-    .row[data-full] .item {
-        width: 100%;
     }
 }
