@@ -1,19 +1,19 @@
 .root {
-    --home-section-gap: clamp(80px, 8.4vw, 152px);
-    --home-heading-gap: clamp(24px, 3vw, 48px);
-
     display: block;
 }
 
 .root > section + section {
-    margin-block-start: 0;
-    padding-block: calc(var(--home-section-gap) / 2);
+    padding-block: calc(var(--section-space) / 2);
 }
 
 .root > section:nth-child(2) {
-    padding-block-start: var(--home-section-gap);
+    padding-block-start: var(--section-space);
+}
+
+.root > [id='about'] {
+    padding-block-start: calc(var(--section-space) / 2 + var(--heading-space));
 }
 
 .root > section:last-child {
-    padding-block: var(--home-section-gap);
+    padding-block: var(--section-space);
 }

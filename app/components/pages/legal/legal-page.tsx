@@ -31,7 +31,7 @@ export const LegalPage = defineComponent({
                         <TextView tag="span" variant="label">
                             Обновлено {props.page.updatedAt}
                         </TextView>
-                        <TextView tag="h1" variant="title">{props.page.title}</TextView>
+                        <TextView tag="h1" variant="heading">{props.page.title}</TextView>
                         <TextView variant="lead">{props.page.description}</TextView>
                     </Reveal>
                     <div class={s.content}>

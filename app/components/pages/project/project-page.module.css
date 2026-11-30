@@ -1,11 +1,11 @@
 .root {
-    padding-top: clamp(48px, 8vw, 120px);
+    padding-top: var(--page-intro-space);
     padding-bottom: var(--section-space);
 }
 
 .header {
     display: grid;
-    gap: var(--space-md);
+    gap: var(--space-xs);
     justify-items: start;
     padding-bottom: var(--block-space);
 }
@@ -14,9 +14,10 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: var(--space-md);
+    gap: var(--space-sm);
     width: 100%;
     padding-bottom: var(--space-xs);
+    margin-bottom: var(--space-2xs);
     border-bottom: 1px solid var(--line);
     color: var(--fg-muted);
 }
@@ -24,19 +25,19 @@
 .cover {
     width: min(100%, var(--cover-width, 100%));
     margin-inline: auto;
-    margin-bottom: var(--block-space);
+    margin-bottom: var(--heading-space);
 }
 
 .body {
     display: grid;
-    gap: var(--space-md);
-    padding-top: var(--block-space);
+    gap: var(--space-xs);
+    padding-top: var(--heading-space);
 }
 
 .body p {
-    max-width: 62ch;
-    font-size: 1.375rem;
-    line-height: 1.45;
+    max-width: var(--text-measure);
+    font-size: var(--type-lead);
+    line-height: 1.55;
 }
 
 .gallery {
@@ -62,7 +63,7 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: var(--space-md);
+    gap: var(--space-sm);
 }
 
 .nextRow p {
@@ -89,17 +90,12 @@
 
 @media (min-width: 900px) {
     .body {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: var(--gutter);
+        grid-template-columns: var(--grid-columns);
+        column-gap: var(--gutter);
     }
 
     .body p {
-        grid-column: 6 / 12;
-    }
-
-    .body p:first-child {
-        grid-column: 1 / 6;
-        align-self: start;
+        grid-column: 1 / span 8;
     }
 }
 

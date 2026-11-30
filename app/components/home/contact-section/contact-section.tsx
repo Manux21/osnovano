@@ -21,7 +21,7 @@ export const ContactSection = defineComponent({
                     <Reveal class={s.layout} effect="fade">
                         <div class={s.intro}>
                             <TextView tag="span" variant="label">Контакт</TextView>
-                            <TextView tag="h2" variant="heading">Расскажите про участок и задачу</TextView>
+                            <TextView tag="h2" variant="title">Расскажите про участок и задачу</TextView>
                         </div>
                         <div class={s.action}>
                             <TextView variant="lead">

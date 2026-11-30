@@ -6,8 +6,6 @@ import { HeroSection } from '~/components/home/hero-section/hero-section'
 import { ManifestoSection } from '~/components/home/manifesto-section/manifesto-section'
 import { ProjectsSection } from '~/components/home/projects-section/projects-section'
 import { ServicesSection } from '~/components/home/services-section/services-section'
-import { StatsSection } from '~/components/home/stats-section/stats-section'
-import { TeamSection } from '~/components/home/team-section/team-section'
 import { SITE_DESCRIPTION, SITE_TAGLINE } from '~/constants/site'
 
 import s from './home-page.module.css'
@@ -29,8 +27,6 @@ export const HomePage = defineComponent({
                 <ManifestoSection />
                 <ServicesSection />
                 <AboutSection />
-                <StatsSection />
-                <TeamSection />
                 <ContactSection />
             </main>
         )

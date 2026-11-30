@@ -1,11 +1,88 @@
-.root {
-    padding-top: var(--section-space);
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--line);
+    margin-bottom: var(--heading-space);
 }
 
-.action {
+.heading {
+    display: grid;
+    gap: var(--space-xs);
+}
+
+.heading > p {
+    color: var(--fg-muted);
+}
+
+.actions,
+.controls {
     display: flex;
-    justify-content: flex-end;
-    margin-top: var(--block-space);
-    padding-top: var(--space-sm);
-    border-top: 1px solid var(--line);
+    align-items: center;
+}
+
+.actions {
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-sm);
+}
+
+.controls {
+    gap: var(--space-2xs);
+}
+
+.controls > button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--line-strong);
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.controls > button:disabled {
+    opacity: 0.36;
+    cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .controls > button:hover:not(:disabled) {
+        color: var(--bg);
+        background: var(--fg);
+    }
+}
+
+.track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% - clamp(30px, 9vw, 52px));
+    gap: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+}
+
+.slide {
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.slide > a:focus-visible {
+    outline-offset: -2px;
+}
+
+@media (min-width: 800px) {
+    .track {
+        grid-auto-columns: calc((100% - var(--gutter)) / 2);
+    }
+}
+
+@media (min-width: 1080px) {
+    .track {
+        grid-auto-columns: calc((100% - 2 * var(--gutter)) / 3);
+    }
 }
