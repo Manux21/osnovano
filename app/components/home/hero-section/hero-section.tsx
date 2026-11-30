@@ -14,6 +14,7 @@ export const HeroSection = defineComponent({
 
     setup() {
         const assetPath = useAssetPath()
+        const poster = assetPath('/images/home/hero-01-poster.jpg')
         const showVideos = useHeroVideoPlayback()
         const activeVideoIndex = ref(0)
         const paused = ref(false)
@@ -119,7 +120,7 @@ export const HeroSection = defineComponent({
             <section class={s.root} data-header-tone="dark">
                 <div
                     class={s.scene}
-                    style={{ '--hero-poster': `url(${assetPath('/images/home/hero.jpg')})` }}
+                    style={{ '--hero-poster': `url(${poster})` }}
                     aria-hidden="true"
                 >
                     {showVideos.value && HERO_VIDEOS.map((video, index) => (
@@ -131,10 +132,11 @@ export const HeroSection = defineComponent({
                             class={[s.video, index === activeVideoIndex.value && s.videoActive]}
                             src={assetPath(`/video/${video}.mp4`)}
                             data-centered={index === 1 || index === 3 ? '' : undefined}
+                            autoplay={index === 0}
                             muted
                             playsinline
                             preload={index === 0 ? 'auto' : 'none'}
-                            poster={index === 0 ? assetPath('/images/home/hero.jpg') : undefined}
+                            poster={index === 0 ? poster : undefined}
                             onEnded={index === activeVideoIndex.value ? playNextVideo : undefined}
                             onTimeupdate={index === activeVideoIndex.value
                                 ? (event: Event) => updateProgress(event.currentTarget as HTMLVideoElement)
@@ -179,6 +181,7 @@ export const HeroSection = defineComponent({
                                                             alt=""
                                                             width={192}
                                                             height={108}
+                                                            loading="lazy"
                                                             decoding="async"
                                                         />
                                                         {index === activeVideoIndex.value && (
