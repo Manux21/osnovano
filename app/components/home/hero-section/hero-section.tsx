@@ -20,7 +20,7 @@ export const HeroSection = defineComponent({
 
     setup() {
         const assetPath = useAssetPath()
-        const poster = assetPath('/images/home/hero-01-poster.jpg')
+        const poster = assetPath('/images/home/hero-01-first-frame.jpg')
         const showVideos = useHeroVideoPlayback()
         const activeVideoIndex = ref(0)
         const videoElements = ref<Array<HTMLVideoElement | null>>([])
