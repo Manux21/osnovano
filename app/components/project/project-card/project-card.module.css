@@ -86,6 +86,38 @@
     border-top: 1px solid var(--line);
 }
 
+@media (width < 700px) {
+    .root {
+        gap: var(--space-sm);
+    }
+
+    .content {
+        gap: var(--space-xs);
+    }
+
+    .meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-3xs);
+    }
+
+    .location {
+        font-size: var(--type-caption);
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+    .root[data-excerpt] .content > p {
+        font-size: var(--type-body);
+        line-height: 1.55;
+    }
+
+    .root[data-excerpt] .meta {
+        padding-top: var(--space-xs);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .content::after,
     .arrow {

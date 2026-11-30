@@ -48,6 +48,17 @@
     color: var(--fg-muted);
 }
 
+@media (width < 700px) {
+    .layout {
+        row-gap: var(--space-md);
+    }
+
+    .action,
+    .address {
+        gap: var(--space-sm);
+    }
+}
+
 @media (min-width: 900px) {
     .layout {
         grid-template-columns: repeat(3, minmax(0, 1fr));
