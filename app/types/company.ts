@@ -1,6 +1,5 @@
 export type TCompany = {
     name: string
-    legalName: string
     tagline: string
     description: string
     founded: number
